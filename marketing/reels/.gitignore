@@ -2,3 +2,5 @@ node_modules
 out/*-preview-*.jpg
 models/
 build/
+out/0[4-9]*
+out/[1-9][0-9]*

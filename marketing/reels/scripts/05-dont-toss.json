@@ -1,0 +1,147 @@
+{
+  "title": "Stop throwing these away",
+  "question": "What can I make with food that's about to go bad?",
+  "caption": "Stop throwing these away 🛑 #5 is a whole dinner. Save this for the next time you clean out the fridge. Comment COOK and I'll send you the app that turns your leftovers into recipes 📸 #foodwaste #kitchenhacks #leftovers #budgetmeals #cookingtips",
+  "speed": 1.18,
+  "coverAt": 2.8,
+  "scenes": [
+    {
+      "visual": "bigtext",
+      "emoji": "🗑️",
+      "say": "Stop throwing these away. *#5 is a whole dinner.*",
+      "speak": "Stop throwing these away. Number five is a whole dinner.",
+      "tail": 0.3
+    },
+    {
+      "visual": "rescue",
+      "n": 1,
+      "from": [
+        "🍞",
+        "Stale bread"
+      ],
+      "to": [
+        "🥞",
+        "French toast"
+      ],
+      "say": "Stale bread? *French toast.*",
+      "capFrac": 0.45,
+      "pivot": 0.4,
+      "fact": "Dry bread soaks up more egg than fresh.",
+      "speak": "Stale bread? French toast. It soaks up more egg.",
+      "tail": 0.35
+    },
+    {
+      "visual": "rescue",
+      "n": 2,
+      "from": [
+        "🍌",
+        "Brown bananas"
+      ],
+      "to": [
+        "🍰",
+        "Banana bread"
+      ],
+      "say": "Brown bananas? *Banana bread.*",
+      "capFrac": 0.55,
+      "pivot": 0.5,
+      "fact": "The browner they get, the sweeter they bake.",
+      "speak": "Brown bananas? Banana bread. Browner means sweeter.",
+      "tail": 0.35
+    },
+    {
+      "visual": "rescue",
+      "n": 3,
+      "from": [
+        "🥬",
+        "Wilted lettuce"
+      ],
+      "to": [
+        "🥗",
+        "Crisp salad"
+      ],
+      "say": "Wilted lettuce? *Ice water.*",
+      "capFrac": 0.4,
+      "pivot": 0.3,
+      "fact": "10 minutes in ice water and it's crisp again.",
+      "speak": "Wilted lettuce? Ice water. Ten minutes, and it's crisp again.",
+      "tail": 0.35
+    },
+    {
+      "visual": "rescue",
+      "n": 4,
+      "from": [
+        "🍚",
+        "Day-old rice"
+      ],
+      "to": [
+        "🍳",
+        "Fried rice"
+      ],
+      "say": "Day-old rice? *Fried rice.*",
+      "capFrac": 0.45,
+      "pivot": 0.4,
+      "fact": "Cold rice is drier, so it fries crispy, not mushy.",
+      "speak": "Day-old rice? Fried rice. Cold rice fries crispy, not mushy.",
+      "tail": 0.35
+    },
+    {
+      "visual": "rescue",
+      "n": 5,
+      "hot": true,
+      "badge": "#5 · THE DINNER",
+      "from": [
+        "🧀",
+        "Parmesan rind"
+      ],
+      "to": [
+        "🍲",
+        "Rich soup"
+      ],
+      "say": "Parmesan rind? *Drop it in soup.*",
+      "capFrac": 0.4,
+      "pivot": 0.35,
+      "fact": "Simmer 20 minutes. Tastes like it cooked all day.",
+      "speak": "Parmesan rind? Drop it in soup. Twenty minutes, and it tastes like it simmered all day.",
+      "tail": 0.4
+    },
+    {
+      "visual": "phone",
+      "say": "Not sure what *yours* make? Snap your fridge.",
+      "ready": "4 recipes ready",
+      "photo": [
+        "🍞",
+        "🍌",
+        "🥬",
+        "🍚",
+        "🧀",
+        "🥚"
+      ],
+      "tags": [
+        [
+          "🍞",
+          "Bread"
+        ],
+        [
+          "🍌",
+          "Bananas"
+        ],
+        [
+          "🍚",
+          "Rice"
+        ],
+        [
+          "🧀",
+          "Parmesan"
+        ]
+      ],
+      "minDur": 4.2
+    },
+    {
+      "visual": "cta",
+      "keyword": "COOK",
+      "say": "Comment *COOK* and I'll send you the app.",
+      "speak": "Comment cook, and I'll send you the app.",
+      "minDur": 3.6
+    }
+  ]
+}

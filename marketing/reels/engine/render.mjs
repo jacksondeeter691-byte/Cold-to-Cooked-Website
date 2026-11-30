@@ -20,9 +20,11 @@ fs.mkdirSync(outDir, { recursive: true });
 
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-await page.goto(pathToFileURL(path.join(here, 'reel.html')).href);
+// "template" picks a layout from engine/ (default: the original reel.html)
+await page.goto(pathToFileURL(path.join(here, cfg.template || 'reel.html')).href);
 await page.evaluate(() => document.fonts.ready);
 const total = await page.evaluate(c => window.loadReel(c), cfg);
+await page.evaluate(() => window.__ready); // templates with photos expose this
 const frames = Math.ceil(total * fps);
 console.log(`${name}: ${total.toFixed(1)}s, ${frames} frames`);
 
@@ -69,7 +71,8 @@ if (cfg.voiceBuild) {
     const k = inputs.length / 2 - 1;
     f.push(`[${k}:a]adelay=${Math.round((starts[i] + VO_LEAD) * 1000)}:all=1[v${i}]`); voLabels.push(`[v${i}]`);
   });
-  starts.slice(1).forEach((st, i) => {
+  // transition whooshes are off by default (Jackson found them distracting); set "whoosh": true in a script to bring them back
+  if (cfg.whoosh) starts.slice(1).forEach((st, i) => {
     inputs.push('-i', path.join(dir, 'whoosh.wav'));
     const k = inputs.length / 2 - 1;
     f.push(`[${k}:a]adelay=${Math.max(0, Math.round((st - 0.3) * 1000))}:all=1,volume=0.35[w${i}]`); fxLabels.push(`[w${i}]`);

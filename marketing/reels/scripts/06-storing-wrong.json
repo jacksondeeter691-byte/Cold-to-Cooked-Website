@@ -1,0 +1,29 @@
+{
+  "title": "5 foods you're storing wrong",
+  "template": "reel-list.html",
+  "series": "DAY 1/30",
+  "hook": "5 foods you're storing wrong 😬",
+  "items": ["Tomatoes", "Fresh herbs", "Bananas", "Bread", "Onions"],
+  "pin": "💬 Comment <b>COOK</b> for the app",
+  "endLine": "Snap your fridge. Get dinner.",
+  "caption": "Day 1/30 of saving the food you already paid for 🥫 #4 surprised me. Save this before your next grocery run. Comment COOK and I'll send you the app that turns your fridge into recipes 📸 #kitchenhacks #foodstorage #foodwaste #groceryhacks #cookingtips",
+  "voice": "af_heart",
+  "speed": 1.15,
+  "coverAt": 1.2,
+  "scenes": [
+    { "kind": "hook", "photo": "fridge.jpg",
+      "say": "You're storing these five foods wrong. Number four goes stale three times faster.", "tail": 0.2 },
+    { "kind": "item", "n": 1, "photo": "tomatoes.jpg", "wrong": "In the fridge", "right": "On the counter", "pivot": 0.2,
+      "say": "Tomatoes. Keep them on the counter. The cold makes them mealy and kills the flavor." },
+    { "kind": "item", "n": 2, "photo": "parsley.jpg", "wrong": "In the bag", "right": "In a glass of water", "pivot": 0.3,
+      "say": "Fresh herbs. Stand them in a glass of water, like flowers. They last two weeks." },
+    { "kind": "item", "n": 3, "photo": "bananas.jpg", "wrong": "In the fruit bowl", "right": "On their own", "pivot": 0.2,
+      "say": "Bananas. Keep them away from other fruit. They give off a gas that ripens everything around them." },
+    { "kind": "item", "n": 4, "photo": "bread.jpg", "wrong": "In the fridge", "right": "In the freezer", "pivot": 0.35,
+      "say": "Bread. Never the fridge. It goes stale three times faster. Freeze it and toast slices straight from frozen." },
+    { "kind": "item", "n": 5, "photo": "onions-potatoes.jpg", "wrong": "Stored together", "right": "Kept apart", "pivot": 0.25,
+      "say": "Onions and potatoes. Store them apart. Onions make potatoes sprout." },
+    { "kind": "cta", "photo": "fridge.jpg",
+      "say": "Don't know what to cook with what's left? Snap your fridge. Comment cook, and I'll send you the app.", "tail": 1.2 }
+  ]
+}

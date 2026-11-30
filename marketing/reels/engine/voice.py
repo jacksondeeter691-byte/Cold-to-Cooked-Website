@@ -23,8 +23,14 @@ def clean(text):
 
 
 def tts(k, text, voice, speed):
-    audio, sr = k.create(text, voice=voice, speed=speed, lang="en-us")
-    assert sr == SR
+    if k == "gemini":
+        # Free Google voices (key in ~/.config/coldtocooked/gemini_key.txt); see gemini_tts.py
+        sys.path.insert(0, HERE)
+        from gemini_tts import speak
+        audio = speak(text, voice)
+    else:
+        audio, sr = k.create(text, voice=voice, speed=speed, lang="en-us")
+        assert sr == SR
     # trim leading/trailing silence so timings are tight
     idx = np.where(np.abs(audio) > 0.01)[0]
     return audio[max(0, idx[0] - 240): idx[-1] + 2400] if len(idx) else audio
@@ -93,23 +99,94 @@ def whoosh():
     return (.5 * sig * env / np.abs(sig).max()).astype(np.float32)
 
 
+def gemini_scene_clips(scenes, voice):
+    """One Gemini request for the whole script (the free tier allows only a few a day),
+    then split it into per-scene clips using Whisper word timestamps.
+    Returns None if the words can't be matched, so the caller falls back to one request per scene."""
+    sys.path.insert(0, HERE)
+    from gemini_tts import speak
+    texts = [clean(s.get("speak", s.get("say", ""))) for s in scenes]
+    audio = speak("  ".join(texts), voice)
+    try:
+        from faster_whisper import WhisperModel
+    except ImportError:
+        return None
+    a16 = np.interp(np.arange(0, len(audio), SR / 16000), np.arange(len(audio)), audio).astype(np.float32)
+    segs, _ = WhisperModel("small.en", compute_type="int8").transcribe(a16, word_timestamps=True)
+    words = [w for seg in segs for w in seg.words]
+    # Match script words to heard words loosely (Whisper may write "best by" as "best-by",
+    # numbers as digits, etc.), then cut between each scene's last and next scene's first word.
+    import difflib
+    norm = lambda w: re.sub(r"[^a-z0-9]", "", w.lower())
+    script = [(si, norm(w)) for si, t in enumerate(texts) for w in t.split()]
+    heard = [norm(w.word) for w in words]
+    sm = difflib.SequenceMatcher(None, [w for _, w in script], heard, autojunk=False)
+    to_heard = {}
+    for a_, b_, n in sm.get_matching_blocks():
+        for k in range(n):
+            to_heard[a_ + k] = b_ + k
+    if sm.ratio() < 0.85:
+        print(f"  (alignment too loose ({sm.ratio():.2f}); using one request per scene)")
+        return None
+    cuts, i = [], 0
+    for c in [len(t.split()) for t in texts][:-1]:
+        i += c
+        # last matched word at/before the boundary, first matched word after it
+        last = next((to_heard[j] for j in range(i - 1, -1, -1) if j in to_heard), None)
+        nxt = next((to_heard[j] for j in range(i, len(script)) if j in to_heard), None)
+        if last is None or nxt is None or nxt <= last:
+            print("  (alignment: couldn't find a scene boundary; using one request per scene)")
+            return None
+        cuts.append(int((words[nxt - 1].end + words[nxt].start) / 2 * SR) if nxt - last > 1
+                    else int((words[last].end + words[nxt].start) / 2 * SR))
+    edges = [0] + cuts + [len(audio)]
+    clips = []
+    for a, b in zip(edges, edges[1:]):
+        clip = audio[a:b]
+        idx = np.where(np.abs(clip) > 0.01)[0]
+        clips.append(clip[max(0, idx[0] - 240): idx[-1] + 2400] if len(idx) else clip)
+    return clips
+
+
 def main():
     args = sys.argv[1:]
     script = args[0]
     voice = args[args.index("--voice") + 1] if "--voice" in args else None
-    from kokoro_onnx import Kokoro
-    models = os.environ.get("KOKORO_DIR", os.path.join(ROOT, "models"))
-    k = Kokoro(os.path.join(models, "kokoro-v1.0.onnx"), os.path.join(models, "voices-v1.0.bin"))
-
     cfg = json.load(open(script))
+    # "tts": "gemini" uses Google's free Gemini voices; default is the offline Kokoro voice
+    if cfg.get("tts") == "gemini":
+        k = "gemini"
+    else:
+        from kokoro_onnx import Kokoro
+        models = os.environ.get("KOKORO_DIR", os.path.join(ROOT, "models"))
+        k = Kokoro(os.path.join(models, "kokoro-v1.0.onnx"), os.path.join(models, "voices-v1.0.bin"))
+
     voice = voice or cfg.get("voice", "af_heart")
     speed = cfg.get("speed", 1.08)
     name = os.path.splitext(os.path.basename(script))[0]
     build = os.path.join(ROOT, "build", name)
     os.makedirs(build, exist_ok=True)
 
+    pre = None
+    if k == "gemini":
+        # Cache the voice per (voice, model, script lines): re-rendering a reel after a visual
+        # tweak shouldn't spend any of the small free Gemini quota.
+        import hashlib
+        sys.path.insert(0, HERE)
+        from gemini_tts import MODEL
+        texts = [clean(s.get("speak", s.get("say", ""))) for s in cfg["scenes"]]
+        key = hashlib.sha1(json.dumps([voice, MODEL, texts]).encode()).hexdigest()[:12]
+        cache = os.path.join(build, f"tts-{key}")
+        if os.path.isdir(cache) and len(os.listdir(cache)) == len(texts):
+            pre = [sf.read(os.path.join(cache, f"{i:02d}.wav"), dtype="float32")[0] for i in range(len(texts))]
+            print("  (voice: reusing cached audio, no Gemini request)")
+        else:
+            pre = gemini_scene_clips(cfg["scenes"], voice) or [tts(k, t, voice, speed) for t in texts]
+            os.makedirs(cache, exist_ok=True)
+            for i, clip in enumerate(pre):
+                sf.write(os.path.join(cache, f"{i:02d}.wav"), clip, SR)
     for i, s in enumerate(cfg["scenes"]):
-        parts = [tts(k, clean(s.get("speak", s.get("say", ""))), voice, speed)]
+        parts = [pre[i] if pre else tts(k, clean(s.get("speak", s.get("say", ""))), voice, speed)]
         vo = {"say": len(parts[0]) / SR, "items": []}
         # steps / recipes: speak each item so it can pop in exactly when it's said
         if s.get("visual") in ("steps", "recipes", "fridge") and s.get("speakItems", True):

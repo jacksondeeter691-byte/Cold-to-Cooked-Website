@@ -1,0 +1,187 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>Cold-to-Cooked List Reel</title>
+<!--
+  "List" reel: the faceless version of the best-performing reference (#21, 10.9k likes).
+  Real photo full-bleed behind everything, hook pinned in a native-looking white box,
+  the FULL numbered list on screen the whole time (items tick off as they're covered),
+  a red countdown timer, TikTok-style word-by-word captions, and a CTA line pinned at the bottom.
+  Same interface as reel.html: window.loadReel(cfg) -> total seconds, window.seek(t).
+-->
+<style>
+  :root { --yellow: #FFD60A; --red: #FF3B30; --green: #34C759; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  body { font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
+  #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+
+  /* full-bleed photos, slow push-in */
+  .photo { position: absolute; inset: -40px; background-size: cover; background-position: center; opacity: 0; will-change: transform, opacity; }
+  .shade { position: absolute; inset: 0;
+    background: linear-gradient(180deg, rgba(0,0,0,.72) 0%, rgba(0,0,0,.25) 34%, rgba(0,0,0,.15) 52%, rgba(0,0,0,.55) 70%, rgba(0,0,0,.85) 100%); }
+
+  /* top: series tag + hook box + timer */
+  #series { position: absolute; top: 150px; left: 60px; font: 800 30px 'Inter'; letter-spacing: .04em;
+    padding: 8px 18px; border-radius: 10px; background: var(--yellow); color: #000; }
+  #timer { position: absolute; top: 146px; right: 60px; font: 700 44px 'JetBrains Mono', monospace; color: var(--red);
+    background: rgba(0,0,0,.75); padding: 4px 18px; border-radius: 10px; border: 2px solid rgba(255,59,48,.5); }
+  #hook { position: absolute; top: 230px; left: 60px; right: 60px; background: #fff; color: #000; border-radius: 18px;
+    padding: 22px 28px; font: 800 52px/1.15 'Inter'; letter-spacing: -.01em; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,.35); }
+
+  /* the list */
+  #list { position: absolute; top: 480px; left: 60px; width: 620px; display: flex; flex-direction: column; gap: 14px; }
+  .li { display: flex; align-items: center; gap: 16px; font: 800 44px 'Inter'; color: rgba(255,255,255,.55);
+    text-shadow: 0 3px 10px rgba(0,0,0,.8); padding: 6px 14px; border-radius: 14px; transform-origin: left center; }
+  .li .n { width: 52px; text-align: right; }
+  .li .ck { font-size: 34px; color: var(--green); opacity: 0; }
+  .li.on { background: var(--yellow); color: #000; text-shadow: none; }
+  .li.done { color: #fff; }
+  .li.done .ck { opacity: 1; }
+
+  /* verdict stickers */
+  #verdict { position: absolute; top: 1020px; left: 60px; right: 60px; display: flex; flex-direction: column; gap: 16px; align-items: flex-start; }
+  .vd { font: 800 46px 'Inter'; padding: 14px 26px; border-radius: 16px; display: flex; gap: 14px; align-items: center;
+    box-shadow: 0 10px 26px rgba(0,0,0,.4); opacity: 0; }
+  .vd.bad { background: #fff; color: #000; }
+  .vd.bad b { color: var(--red); }
+  .vd.bad span { text-decoration: line-through; text-decoration-color: var(--red); text-decoration-thickness: 6px; }
+  .vd.good { background: var(--green); color: #fff; }
+
+  /* captions: 2–4 words at a time, current word yellow */
+  #cap { position: absolute; top: 1330px; left: 50px; right: 50px; text-align: center; font: 900 84px/1.1 'Inter';
+    letter-spacing: -.01em; -webkit-text-stroke: 10px #000; paint-order: stroke fill; }
+  #cap .w { display: inline-block; margin: 0 .14em; }
+  #cap .w.now { color: var(--yellow); transform: scale(1.08); }
+
+  /* bottom CTA, pinned the whole time */
+  #pin { position: absolute; bottom: 170px; left: 0; right: 0; text-align: center; }
+  #pin span { display: inline-block; font: 700 36px 'Inter'; padding: 12px 26px; border-radius: 100px;
+    background: rgba(0,0,0,.7); border: 2px solid rgba(255,255,255,.25); }
+  #pin b { color: var(--yellow); }
+
+  /* end card */
+  #end { position: absolute; left: 0; right: 0; top: 520px; display: flex; flex-direction: column; align-items: center; gap: 28px; opacity: 0; }
+  #end img { width: 300px; height: 300px; border-radius: 68px; box-shadow: 0 20px 60px rgba(0,0,0,.6), 0 0 0 4px rgba(255,255,255,.2); }
+  #end .name { font: 900 64px 'Inter'; text-shadow: 0 4px 16px rgba(0,0,0,.7); }
+  #end .sub { font: 700 40px 'Inter'; color: rgba(255,255,255,.85); text-shadow: 0 4px 16px rgba(0,0,0,.7); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="photos"></div>
+  <div class="shade"></div>
+  <div id="series"></div>
+  <div id="timer">0:00</div>
+  <div id="hook"></div>
+  <div id="list"></div>
+  <div id="verdict"><div class="vd bad"><b>✕</b><span></span></div><div class="vd good">✓ <span></span></div></div>
+  <div id="end"><img src="../assets/app-icon.jpg"><div class="name">ColdToCooked</div><div class="sub"></div></div>
+  <div id="cap"></div>
+  <div id="pin"><span></span></div>
+</div>
+<script>
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const back = x => { const c = 1.7, c3 = c + 1; return 1 + c3 * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const P = (lt, d, len = .35, fn = easeOut) => fn(clamp((lt - d) / len));
+const $ = id => document.getElementById(id);
+const VO_LEAD = .2;
+
+let SCENES = [], TOTAL = 0, LIST = [];
+const photoEls = {};
+
+window.loadReel = function (cfg) {
+  $('series').textContent = cfg.series || '';
+  $('series').style.display = cfg.series ? '' : 'none';
+  $('hook').textContent = cfg.hook || '';
+  $('pin').firstElementChild.innerHTML = cfg.pin || '💬 Comment <b>COOK</b> for the app';
+  $('end').querySelector('.sub').textContent = cfg.endLine || 'Snap your fridge. Get recipes.';
+  LIST = cfg.items || [];
+  LIST.forEach((name, i) => {
+    const li = document.createElement('div'); li.className = 'li';
+    li.innerHTML = `<span class="n">${i + 1}.</span><span>${name}</span><span class="ck">✓</span>`;
+    $('list').appendChild(li);
+  });
+
+  let t = 0;
+  SCENES = cfg.scenes.map(s => {
+    const words = (s.say || '').replace(/\*/g, '').split(/\s+/).filter(Boolean);
+    const say = s.vo ? s.vo.say : words.length * .32;
+    const dur = s.dur || (s.vo ? VO_LEAD + s.vo.dur + (s.tail ?? .35) : say + 1);
+    // word times weighted by length across the spoken line
+    const lens = words.map(w => w.length + 2), tot = lens.reduce((a, b) => a + b, 0) || 1;
+    let acc = 0; const wt = lens.map(l => { const at = VO_LEAD + (acc / tot) * say; acc += l; return at; });
+    // chunk into caption groups of up to 3 words (break early after punctuation)
+    const chunks = []; let cur = [];
+    words.forEach((w, i) => { cur.push(i); if (cur.length === 3 || /[.,?!:]$/.test(w)) { chunks.push(cur); cur = []; } });
+    if (cur.length) chunks.push(cur);
+    if (s.photo && !photoEls[s.photo]) {
+      const d = document.createElement('div'); d.className = 'photo';
+      d.style.backgroundImage = `url(../assets/photos/${s.photo})`; $('photos').appendChild(d); photoEls[s.photo] = d;
+    }
+    const sc = { ...s, words, wt, chunks, start: t, dur };
+    t += dur; return sc;
+  });
+  // render waits for every photo to finish loading
+  window.__ready = Promise.all(Object.keys(photoEls).map(src => new Promise(res => {
+    const img = new Image(); img.onload = img.onerror = res; img.src = `../assets/photos/${src}`;
+  })));
+  TOTAL = t;
+  window.__starts = SCENES.map(s => s.start);
+  return TOTAL;
+};
+
+window.seek = function (t) {
+  const s = SCENES.find(s => t >= s.start && t < s.start + s.dur) || SCENES[SCENES.length - 1];
+  const lt = t - s.start;
+
+  // photos: current one fades in and slowly pushes in
+  Object.entries(photoEls).forEach(([k, el]) => {
+    const on = k === s.photo;
+    el.style.opacity = on ? Math.max(P(lt, 0, .3), s === SCENES[0] ? 1 : 0) : 0;
+    if (on) el.style.transform = `scale(${1.02 + .06 * clamp(lt / s.dur)})`;
+  });
+
+  // countdown timer
+  const left = Math.max(0, Math.ceil(TOTAL - t));
+  $('timer').textContent = `0:${String(left).padStart(2, '0')}`;
+
+  // list state
+  const lis = [...document.querySelectorAll('.li')];
+  lis.forEach((li, i) => {
+    const n = i + 1;
+    const done = SCENES.some(o => o.n === n && o.start + o.dur <= t) || (s.kind === 'cta');
+    const on = s.n === n;
+    li.className = 'li' + (on ? ' on' : '') + (done && !on ? ' done' : '');
+    li.style.transform = on ? `scale(${1 + .05 * P(lt, 0, .25, back)})` : 'scale(1)';
+  });
+  $('list').style.opacity = s.kind === 'cta' ? 1 - P(lt, 0, .3) : 1;
+
+  // verdict stickers
+  const [bad, good] = document.querySelectorAll('.vd');
+  if (s.wrong) {
+    bad.querySelector('span').textContent = s.wrong; good.querySelector('span').textContent = s.right;
+    const b = P(lt, .25, .3, back), g = P(lt, VO_LEAD + s.vo.say * (s.pivot ?? .25), .35, back);
+    bad.style.opacity = clamp(b * 2); bad.style.transform = `scale(${.7 + .3 * b}) rotate(-2deg)`;
+    good.style.opacity = clamp(g * 2); good.style.transform = `scale(${.7 + .3 * g}) rotate(1.5deg)`;
+  } else { bad.style.opacity = 0; good.style.opacity = 0; }
+
+  // end card
+  const end = $('end');
+  if (s.kind === 'cta') { const e = P(lt, .2, .5, back); end.style.opacity = clamp(e * 2); end.style.transform = `scale(${.8 + .2 * e})`; }
+  else end.style.opacity = 0;
+
+  // captions: the chunk containing the current word
+  let wi = -1; s.wt.forEach((at, i) => { if (lt >= at - .04) wi = i; });
+  const cap = $('cap');
+  if (wi < 0) { cap.innerHTML = ''; return; }
+  const chunk = s.chunks.find(c => c.includes(wi));
+  cap.innerHTML = chunk.map(i => `<span class="w${i === wi ? ' now' : ''}">${s.words[i]}</span>`).join('');
+  const pop = P(lt, s.wt[chunk[0]] - .04, .12, back);
+  cap.style.transform = `scale(${.92 + .08 * pop})`;
+};
+</script>
+</body>
+</html>

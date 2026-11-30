@@ -1,0 +1,29 @@
+{
+  "title": "5 'expired' foods that are still good",
+  "template": "reel-list.html",
+  "tts": "gemini",
+  "voice": "Achird",
+  "series": "DAY 2/30",
+  "hook": "5 \"expired\" foods still good 👀",
+  "items": ["Eggs", "Hard cheese", "Yogurt", "Dry pasta", "Honey"],
+  "pin": "💬 Comment <b>COOK</b> for the app",
+  "endLine": "Snap your fridge. Use it up.",
+  "caption": "Day 2/30 of saving the food you already paid for 💸 \"Best by\" isn't \"bad after\". #5 basically never goes bad. Always trust your nose: if it smells or looks off, toss it. Comment COOK and I'll send you the app that turns what's left into recipes 📸 #foodwaste #kitchenhacks #savemoney #groceryhacks #cookingtips",
+  "coverAt": 1.2,
+  "scenes": [
+    { "kind": "hook", "photo": "fridge.jpg",
+      "say": "Stop throwing these five expired foods away. Number five basically never goes bad.", "tail": 0.2 },
+    { "kind": "item", "n": 1, "photo": "eggs.jpg", "wrong": "Toss on the date", "right": "Good 3 to 5 weeks", "pivot": 0.2,
+      "say": "Eggs. They're good three to five weeks after you buy them. Not sure? If it sinks in water, it's fine." },
+    { "kind": "item", "n": 2, "photo": "hard-cheese.jpg", "wrong": "Toss the block", "right": "Cut off one inch", "pivot": 0.3,
+      "say": "Hard cheese with a spot of mold. Cut off an inch around it. The rest is safe." },
+    { "kind": "item", "n": 3, "photo": "yogurt.jpg", "wrong": "Toss on the date", "right": "1 to 2 weeks past", "pivot": 0.25,
+      "say": "Yogurt. Unopened, it's usually good a week or two past the date. Smell it first." },
+    { "kind": "item", "n": 4, "photo": "pasta.jpg", "wrong": "Toss after a year", "right": "Good for years", "pivot": 0.25,
+      "say": "Dry pasta. Kept dry, it lasts a year or two past the best by date." },
+    { "kind": "item", "n": 5, "photo": "honey.jpg", "wrong": "Toss when it crystallizes", "right": "Warm it up", "pivot": 0.3,
+      "say": "Honey. It basically never goes bad. If it turns grainy, warm the jar in hot water." },
+    { "kind": "cta", "photo": "fridge.jpg",
+      "say": "Don't know what to make with what's left? Snap your fridge. Comment cook, and I'll send you the app.", "tail": 1.2 }
+  ]
+}

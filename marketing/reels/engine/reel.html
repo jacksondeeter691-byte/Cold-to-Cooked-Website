@@ -117,6 +117,49 @@
 
   /* bigtext emoji */
   .hero-emoji { font-size: 300px; }
+
+  /* level (the "10 levels of ..." format) */
+  .meter { position: absolute; top: 10px; left: 50%; transform: translateX(-50%); display: flex; align-items: center; gap: 22px; }
+  .segs { display: flex; gap: 6px; padding: 8px 10px; border-radius: 100px; border: 3px solid rgba(255,255,255,.25); }
+  .seg { width: 30px; height: 30px; border-radius: 6px; background: rgba(255,255,255,.08); }
+  .seg.on { background: var(--gold); }
+  .seg.low { background: var(--red); }
+  .lvlbadge { font: 800 34px 'Inter'; padding: 10px 22px; border-radius: 12px; background: var(--text); color: #000; white-space: nowrap; }
+  .lvlbadge.hot { background: var(--gold); }
+  .stamp { position: absolute; left: 0; right: 0; top: 200px; text-align: center; font: 900 210px/1 'Inter'; letter-spacing: -.03em;
+    color: var(--text); text-shadow: 0 14px 0 rgba(0,0,0,.5); }
+  .stamp b { color: var(--gold); font-weight: 900; }
+  .props { position: absolute; left: 0; right: 0; top: 520px; display: flex; justify-content: center; gap: 40px; }
+  .props .emoji { font-size: 140px; }
+  .face { position: absolute; right: 70px; top: 700px; font-size: 170px; }
+  .crown { position: absolute; right: 95px; top: 590px; font-size: 120px; }
+
+  /* rescue: "this → that" with a why-it-works fact */
+  .rbadge { position: absolute; top: 0; left: 50%; font: 800 36px 'JetBrains Mono', monospace; padding: 10px 26px; border-radius: 100px;
+    background: var(--surface2); border: 3px solid rgba(255,255,255,.2); white-space: nowrap; }
+  .rbadge.hot { background: var(--gold); border-color: var(--gold); color: #000; }
+  .tile { position: absolute; top: 110px; width: 370px; height: 400px; border-radius: 44px; background: var(--surface);
+    border: 3px solid rgba(255,255,255,.12); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; }
+  .tile .emoji { font-size: 190px; }
+  .tile .tl { font: 700 38px 'Inter'; text-align: center; padding: 0 20px; line-height: 1.1; }
+  .tile.from { left: 70px; }
+  .tile.from .tl { color: var(--muted); }
+  .tile.to { right: 70px; border-color: var(--gold); box-shadow: 0 0 90px rgba(237,184,33,.28); }
+  .tile.to .tl { color: var(--gold-light); }
+  .arrow { position: absolute; left: 50%; top: 270px; font: 900 90px 'Inter'; color: var(--gold); }
+  .xmark { position: absolute; left: 70px; top: 90px; width: 92px; height: 92px; border-radius: 50%; background: var(--red);
+    font: 900 54px 'Inter'; color: #fff; display: flex; align-items: center; justify-content: center; }
+  .fact { position: absolute; left: 70px; right: 70px; top: 590px; border-radius: 30px; background: var(--surface2);
+    border-left: 10px solid var(--gold); padding: 30px 36px; font: 600 44px/1.25 'Inter'; }
+  .fact .emoji { font-size: 46px; margin-right: 10px; }
+
+  /* numbers: "comment your number" */
+  .nums { position: absolute; left: 90px; right: 90px; top: 120px; display: grid; grid-template-columns: repeat(5, 1fr); gap: 24px; }
+  .num-box { height: 160px; border-radius: 28px; background: var(--surface); border: 4px solid rgba(255,255,255,.18);
+    font: 800 80px 'Inter'; display: flex; align-items: center; justify-content: center; }
+  .num-box.pick { background: var(--gold); border-color: var(--gold); color: #000; }
+  .sticker { position: absolute; left: 50%; top: 560px; font: 800 52px 'Inter'; padding: 22px 40px; border-radius: 22px;
+    background: var(--text); color: #000; white-space: nowrap; box-shadow: 0 20px 40px rgba(0,0,0,.5); }
 </style>
 </head>
 <body>
@@ -227,6 +270,65 @@ const VISUALS = {
       l.style.opacity = P(lt, .6, .4); };
   },
 
+  level(d, L) {
+    // d.n = this level, d.of = total (10). Meter fills from n-1 to n, then "LEVEL n" stamps in, props pop, face bounces.
+    const of = d.of || 10, low = d.low || 3;
+    const meter = el('div', 'meter'), segs = el('div', 'segs');
+    const cells = Array.from({ length: of }, () => { const c = el('div', 'seg'); segs.appendChild(c); return c; });
+    const badge = el('div', 'lvlbadge' + (d.n === of ? ' hot' : ''), `LEVEL ${d.n}/${of}`);
+    meter.appendChild(segs); meter.appendChild(badge); L.appendChild(meter);
+    const stamp = el('div', 'stamp', d.stamp || `LEVEL <b>${d.n}</b>`); L.appendChild(stamp);
+    const props = el('div', 'props'); L.appendChild(props);
+    const ps = (d.props || []).map(p => { const e = el('span', 'emoji', p); props.appendChild(e); return e; });
+    const face = d.face ? el('div', 'face emoji', d.face) : null; if (face) L.appendChild(face);
+    const crown = d.n === of ? el('div', 'crown emoji', '👑') : null; if (crown) L.appendChild(crown);
+    return lt => {
+      const fill = (d.n - 1) + P(lt, .1, .4);
+      cells.forEach((c, i) => { c.className = 'seg' + (i < fill - .001 ? (fill <= low + .001 ? ' low' : ' on') : ''); });
+      const sp = P(lt, .15, .35, back); stamp.style.opacity = clamp(sp * 2);
+      stamp.style.transform = `rotate(-6deg) scale(${1.6 - .6 * sp})`;
+      ps.forEach((e, i) => { const p = P(lt, .6 + i * .25, .4, back); e.style.transform = `scale(${p}) rotate(${(1 - p) * 25}deg)`; e.style.opacity = clamp(p * 2); });
+      if (face) { const p = P(lt, .4, .5, back); face.style.transform = `translateY(${(1 - p) * 300 + Math.sin(lt * 6) * 8}px) rotate(${Math.sin(lt * 3) * 6}deg)`; face.style.opacity = clamp(p * 2); }
+      if (crown) { const p = P(lt, .9, .5, back); crown.style.transform = `translateY(${(1 - p) * -200}px) scale(${p})`; crown.style.opacity = clamp(p * 2); }
+    };
+  },
+
+  rescue(d, L) {
+    // d.n / d.of badge, d.from = [emoji, label], d.to = [emoji, label], d.fact = the "why it works" line
+    const badge = el('div', 'rbadge' + (d.hot ? ' hot' : ''), d.badge || `#${d.n} / ${d.of || 5}`); L.appendChild(badge);
+    const from = el('div', 'tile from', `<span class="emoji">${d.from[0]}</span><div class="tl">${d.from[1]}</div>`);
+    const to = el('div', 'tile to', `<span class="emoji">${d.to[0]}</span><div class="tl">${d.to[1]}</div>`);
+    const x = el('div', 'xmark', '✕'), arrow = el('div', 'arrow', '→');
+    const fact = d.fact ? el('div', 'fact', `<span class="emoji">💡</span>${d.fact}`) : null;
+    [from, x, arrow, to].forEach(e => L.appendChild(e)); if (fact) L.appendChild(fact);
+    // the payoff lands on the spoken pivot (end of the first sentence), the fact right after it
+    const pivot = d.vo ? VO_LEAD + d.vo.say * (d.pivot || .3) : .9;
+    return lt => {
+      const b = P(lt, 0, .35, back); badge.style.transform = `translateX(-50%) scale(${b})`; badge.style.opacity = clamp(b * 2);
+      const f = P(lt, .05, .4, back); from.style.transform = `translateX(${(1 - f) * -300}px) rotate(${(1 - f) * -8}deg)`; from.style.opacity = clamp(f * 2);
+      const xp = P(lt, pivot - .25, .3, back); x.style.transform = `scale(${xp})`; x.style.opacity = clamp(xp * 2);
+      from.style.filter = `grayscale(${xp})`;
+      const a = P(lt, pivot - .15, .3); arrow.style.transform = `translate(-50%,-50%) translateX(${(a - 1) * 60}px)`; arrow.style.opacity = a;
+      const t = P(lt, pivot, .45, back); to.style.transform = `scale(${.6 + .4 * t}) rotate(${(1 - t) * 10}deg)`; to.style.opacity = clamp(t * 2);
+      if (fact) { const fp = P(lt, pivot + .5, .4); fact.style.opacity = fp; fact.style.transform = `translateY(${(1 - fp) * 40}px)`; }
+    };
+  },
+
+  numbers(d, L) {
+    const grid = el('div', 'nums');
+    const boxes = Array.from({ length: d.of || 10 }, (_, i) => { const b = el('div', 'num-box', String(i + 1)); grid.appendChild(b); return b; });
+    const st = el('div', 'sticker', `💬 ${d.label || 'comment your number'}`);
+    L.appendChild(grid); L.appendChild(st);
+    const pick = (d.pick || 3) - 1;
+    return lt => {
+      boxes.forEach((b, i) => { const p = P(lt, .1 + i * .06, .35, back); b.style.transform = `scale(${p})`; b.style.opacity = clamp(p * 2); });
+      // a highlight hops across the numbers, then lands on the pick
+      const hop = lt < 1.6 ? Math.floor(lt * 8) % boxes.length : pick;
+      boxes.forEach((b, i) => { b.className = 'num-box' + (lt > .8 && i === hop ? ' pick' : ''); });
+      const s = P(lt, 1.4, .45, back); st.style.transform = `translateX(-50%) rotate(-4deg) scale(${s})`; st.style.opacity = clamp(s * 2);
+    };
+  },
+
   cta(d, L) {
     const b = el('div', 'cbox', `<div class="who"><div class="av"></div><div style="font:600 36px Inter;color:var(--muted)">you</div></div>
       <div class="typed"><span class="txt"></span><span class="caret"></span></div><div class="input">Add a comment…</div>`);
@@ -269,7 +371,7 @@ window.loadReel = function (cfg) {
     if (s.vo) {
       // voiced: spread the caption words across the spoken headline, weighted by word length
       const lens = words.map(w => w.text.length + 2), tot = lens.reduce((a, b) => a + b, 0) || 1;
-      let acc = 0; wordTimes = lens.map(l => { const at = VO_LEAD + (acc / tot) * s.vo.say - .05; acc += l; return at; });
+      let acc = 0; wordTimes = lens.map(l => { const at = VO_LEAD + (acc / tot) * s.vo.say * (s.capFrac || 1) - .05; acc += l; return at; });
       dur = s.dur || Math.max(VO_LEAD + s.vo.dur + (s.tail ?? .55), s.minDur ? s.minDur * .8 : 0);
     } else {
       wordTimes = words.map((w, i) => (s.wordStart || .15) + i * (s.wordGap || wps));
