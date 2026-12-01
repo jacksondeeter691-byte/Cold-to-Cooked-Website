@@ -1,0 +1,29 @@
+{
+  "title": "5 dinners from stuff you already have",
+  "template": "reel-list.html",
+  "tts": "gemini",
+  "voice": "Achird",
+  "series": "DAY 3/30",
+  "hook": "5 dinners from what you have 🍳",
+  "items": ["Fried rice", "Omelette", "Quesadilla", "Grilled cheese", "Pantry pasta"],
+  "pin": "💬 Comment <b>COOK</b> for the app",
+  "endLine": "Snap your fridge. Get dinner.",
+  "caption": "Day 3/30 of cooking what you already have 🍳 No grocery run needed for any of these. Which one are you making tonight? Comment COOK and I'll send you the app that finds dinner from a photo of your fridge 📸 #easydinner #whattocook #cheapmeals #budgetmeals #cookingtips",
+  "coverAt": 1.2,
+  "scenes": [
+    { "kind": "hook", "photo": "fridge.jpg",
+      "say": "Don't order takeout. Here are five dinners you can make from what's already in your kitchen.", "tail": 0.2 },
+    { "kind": "item", "n": 1, "photo": "fried-rice.jpg", "wrong": "Fresh rice", "right": "Day-old rice", "pivot": 0.3,
+      "say": "Fried rice. Leftover rice, two eggs, frozen veggies, and soy sauce. Ten minutes." },
+    { "kind": "item", "n": 2, "photo": "omelette.jpg", "wrong": "Plain eggs", "right": "Use up leftovers", "pivot": 0.3,
+      "say": "An omelette. Three eggs plus any cheese, veggies, or meat that's about to go bad." },
+    { "kind": "item", "n": 3, "photo": "quesadilla.jpg", "wrong": "Just cheese", "right": "Add beans or chicken", "pivot": 0.3,
+      "say": "A quesadilla. Tortillas, cheese, and whatever protein you have. Crispy in five minutes." },
+    { "kind": "item", "n": 4, "photo": "grilled-cheese.jpg", "wrong": "Butter outside", "right": "Mayo outside", "pivot": 0.35,
+      "say": "Grilled cheese. Spread mayo on the outside instead of butter. It gets way crispier." },
+    { "kind": "item", "n": 5, "photo": "penne.jpg", "wrong": "Plain pasta", "right": "Garlic, oil, parmesan", "pivot": 0.3,
+      "say": "Pantry pasta. Any pasta, garlic, olive oil, and parmesan. Dinner in fifteen minutes." },
+    { "kind": "cta", "photo": "fridge.jpg",
+      "say": "Still stuck? Snap your fridge and get recipes for exactly what you have. Comment cook, and I'll send you the app.", "tail": 1.2 }
+  ]
+}
