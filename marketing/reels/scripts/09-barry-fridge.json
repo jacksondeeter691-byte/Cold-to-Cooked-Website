@@ -1,0 +1,35 @@
+{
+  "title": "Barry: bananas in the fridge",
+  "template": "reel-character.html",
+  "tts": "gemini",
+  "voice": "Achird",
+  "speakers": {
+    "narrator": { "voice": "Achird" },
+    "barry": { "voice": "Fenrir", "style": "Say this like a panicky, dramatic cartoon banana: fast, funny, over the top" }
+  },
+  "series": "DAY 4/30",
+  "hook": "Bananas in the fridge? 🍌",
+  "pin": "Follow for daily food myths 🍌",
+  "endFollow": "Follow for Day 5 🍌",
+  "musicVolume": 0.16,
+  "coverAt": 2.4,
+  "caption": "Day 4/30: Barry finds out the truth 🍌❄️ Ripe bananas actually last longer in the fridge. The peel goes dark, the inside stays fresh. Follow for Day 5 (Barry meets the freezer 😳) and comment COOK for the app that tells you what to make before food goes bad 📸 #foodhacks #bananas #kitchenhacks #foodwaste #cookingtips",
+  "scenes": [
+    { "speaker": "narrator", "bg": "kitchen", "mood": "normal",
+      "stamp": { "type": "myth", "text": "Never refrigerate bananas" },
+      "say": "Everyone says bananas should never go in the fridge." },
+    { "speaker": "barry", "bg": "fridge", "mood": "panic",
+      "say": "Wait, you're putting me in the FRIDGE?! I'll turn black!" },
+    { "speaker": "narrator", "bg": "fridge", "mood": "shock",
+      "stamp": { "type": "truth", "text": "Ripe bananas last longer cold" },
+      "say": "Your peel turns black. But inside, you stay fresh for days longer." },
+    { "speaker": "barry", "bg": "fridge", "mood": "shock",
+      "say": "Wait. So I'm not dying?" },
+    { "speaker": "narrator", "bg": "fridge", "mood": "happy",
+      "say": "Cold slows ripening. Put them in once they get brown spots." },
+    { "speaker": "barry", "bg": "fridge", "mood": "cool",
+      "say": "So I'm not dying. I'm just chilling." },
+    { "speaker": "narrator", "bg": "kitchen", "mood": "happy", "kind": "end", "tail": 1.2,
+      "say": "Follow for day five, when Barry meets the freezer. Comment cook for the app." }
+  ]
+}

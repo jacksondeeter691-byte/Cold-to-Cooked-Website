@@ -99,14 +99,14 @@ def whoosh():
     return (.5 * sig * env / np.abs(sig).max()).astype(np.float32)
 
 
-def gemini_scene_clips(scenes, voice):
+def gemini_scene_clips(scenes, voice, style=None):
     """One Gemini request for the whole script (the free tier allows only a few a day),
     then split it into per-scene clips using Whisper word timestamps.
     Returns None if the words can't be matched, so the caller falls back to one request per scene."""
     sys.path.insert(0, HERE)
     from gemini_tts import speak
     texts = [clean(s.get("speak", s.get("say", ""))) for s in scenes]
-    audio = speak("  ".join(texts), voice)
+    audio = speak("  ".join(texts), voice, **({"style": style} if style else {}))
     try:
         from faster_whisper import WhisperModel
     except ImportError:
@@ -175,13 +175,32 @@ def main():
         sys.path.insert(0, HERE)
         from gemini_tts import MODEL
         texts = [clean(s.get("speak", s.get("say", ""))) for s in cfg["scenes"]]
-        key = hashlib.sha1(json.dumps([voice, MODEL, texts]).encode()).hexdigest()[:12]
+        speakers = cfg.get("speakers", {})
+        key = hashlib.sha1(json.dumps([voice, MODEL, texts, speakers,
+                                       [s.get("speaker") for s in cfg["scenes"]]]).encode()).hexdigest()[:12]
         cache = os.path.join(build, f"tts-{key}")
         if os.path.isdir(cache) and len(os.listdir(cache)) == len(texts):
             pre = [sf.read(os.path.join(cache, f"{i:02d}.wav"), dtype="float32")[0] for i in range(len(texts))]
             print("  (voice: reusing cached audio, no Gemini request)")
         else:
-            pre = gemini_scene_clips(cfg["scenes"], voice) or [tts(k, t, voice, speed) for t in texts]
+            if speakers:
+                # One Gemini request per character (each with its own voice and acting
+                # direction), split into scenes, then put back in script order.
+                pre = [None] * len(texts)
+                for name_, sp in speakers.items():
+                    idx = [i for i, sc in enumerate(cfg["scenes"]) if sc.get("speaker") == name_]
+                    if not idx:
+                        continue
+                    clips = gemini_scene_clips([cfg["scenes"][i] for i in idx], sp["voice"], sp.get("style"))
+                    if clips is None:
+                        sys.path.insert(0, HERE)
+                        from gemini_tts import speak
+                        clips = [speak(texts[i], sp["voice"], **({"style": sp["style"]} if sp.get("style") else {})) for i in idx]
+                    for i, c in zip(idx, clips):
+                        pre[i] = c
+                assert all(c is not None for c in pre), "every scene needs a speaker listed in 'speakers'"
+            else:
+                pre = gemini_scene_clips(cfg["scenes"], voice) or [tts(k, t, voice, speed) for t in texts]
             os.makedirs(cache, exist_ok=True)
             for i, clip in enumerate(pre):
                 sf.write(os.path.join(cache, f"{i:02d}.wav"), clip, SR)
@@ -204,6 +223,9 @@ def main():
         vo["dur"] = round(len(clip) / SR, 3)
         vo["say"] = round(vo["say"], 3)
         vo["file"] = f"vo-{i:02d}.wav"
+        hop = SR // 30
+        rms = np.sqrt(np.array([np.mean(clip[j:j + hop] ** 2) for j in range(0, len(clip), hop)]) + 1e-12)
+        vo["env"] = [round(float(x), 2) for x in np.clip(rms / (np.percentile(rms, 95) + 1e-9), 0, 1)]
         sf.write(os.path.join(build, vo["file"]), clip, SR)
         s["vo"] = vo
         print(f"  scene {i + 1}: {vo['dur']:.1f}s  {clean(s.get('say', ''))}")
