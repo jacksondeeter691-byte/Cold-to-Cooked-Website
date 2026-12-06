@@ -17,7 +17,7 @@ JOBS = {}
 
 
 def videos():
-    files = sorted(glob.glob(os.path.join(VIDEOS, "*.mp4")), key=os.path.getmtime, reverse=True)
+    files = sorted(glob.glob(os.path.join(VIDEOS, "*.mp4")), reverse=True)  # reels are numbered, newest = highest
     return [os.path.basename(f) for f in files if ".voiced" not in f]
 
 
