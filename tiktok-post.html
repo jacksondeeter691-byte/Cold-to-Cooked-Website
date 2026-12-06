@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex" />
+  <title>Post to TikTok – Cold-to-Cooked</title>
+  <style>
+    :root { --gold: #EDB821; --bg: #0E0E0E; --surface: #161616; --surface2: #202020; --text: #F4F4F4; --muted: #8A8A8A; --red: #FE2C55; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,.08); }
+    header b { color: var(--gold); }
+    main { max-width: 960px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 300px 1fr; gap: 28px; }
+    @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
+    .card { background: var(--surface); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 18px; }
+    video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 9/16; }
+    label, .label { display: block; font-weight: 600; font-size: .9rem; margin: 16px 0 6px; }
+    select, textarea { width: 100%; background: var(--surface2); color: var(--text); border: 1px solid rgba(255,255,255,.15); border-radius: 10px; padding: 10px 12px; font: inherit; }
+    textarea { min-height: 110px; resize: vertical; }
+    .creator { display: flex; align-items: center; gap: 12px; }
+    .creator img { width: 48px; height: 48px; border-radius: 50%; background: #333; }
+    .muted { color: var(--muted); font-size: .85rem; }
+    .row { display: flex; align-items: center; gap: 10px; margin: 8px 0; }
+    .row.disabled { opacity: .4; }
+    .toggle { margin-left: auto; }
+    .sub { margin-left: 26px; }
+    .note { background: rgba(237,184,33,.08); border: 1px solid rgba(237,184,33,.35); border-radius: 10px; padding: 10px 12px; font-size: .85rem; margin-top: 10px; }
+    .consent { font-size: .85rem; color: var(--muted); margin-top: 16px; }
+    .consent a { color: var(--gold); }
+    button { background: var(--red); color: #fff; border: 0; border-radius: 10px; padding: 12px 28px; font-weight: 700; font-size: 1rem; cursor: pointer; margin-top: 14px; }
+    button:disabled { opacity: .4; cursor: not-allowed; }
+    button.secondary { background: var(--surface2); }
+    #msg { margin-top: 12px; font-weight: 600; }
+    #setup { max-width: 640px; margin: 60px auto; text-align: center; }
+    code { background: #000; padding: 2px 6px; border-radius: 6px; color: var(--gold); }
+  </style>
+</head>
+<body>
+  <header><div><b>Cold-to-Cooked</b> · Post to TikTok</div><div class="muted" id="who"></div></header>
+
+  <!-- Shown until the local helper is running and TikTok is connected -->
+  <div id="setup" class="card" hidden>
+    <h2 id="setupTitle">Connect TikTok</h2>
+    <p class="muted" id="setupText" style="margin:12px 0"></p>
+    <button id="connect" hidden>Continue with TikTok</button>
+  </div>
+
+  <main id="app" hidden>
+    <section>
+      <div class="card">
+        <label for="video" style="margin-top:0">Video</label>
+        <select id="video"></select>
+        <video id="preview" controls playsinline muted></video>
+        <div class="muted" id="duration"></div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="creator"><img id="avatar" alt=""><div><div id="nickname" style="font-weight:700"></div><div class="muted">Posting to this TikTok account</div></div></div>
+
+      <label for="title">Caption</label>
+      <textarea id="title" maxlength="2200" placeholder="Write a caption…"></textarea>
+
+      <label for="privacy">Who can view this video</label>
+      <select id="privacy"><option value="" selected disabled>Select privacy</option></select>
+
+      <div class="label">Allow users to</div>
+      <div class="row" id="rowComment"><input type="checkbox" id="comment"><label for="comment" style="margin:0;font-weight:400">Comment</label></div>
+      <div class="row" id="rowDuet"><input type="checkbox" id="duet"><label for="duet" style="margin:0;font-weight:400">Duet</label></div>
+      <div class="row" id="rowStitch"><input type="checkbox" id="stitch"><label for="stitch" style="margin:0;font-weight:400">Stitch</label></div>
+
+      <div class="label">Disclose video content</div>
+      <div class="row"><span class="muted">Turn on to disclose that this video promotes goods or services in exchange for something of value.</span>
+        <input type="checkbox" id="disclose" class="toggle"></div>
+      <div id="discloseOpts" hidden>
+        <div class="row sub"><input type="checkbox" id="yourBrand"><label for="yourBrand" style="margin:0;font-weight:400">Your brand <span class="muted">– you are promoting yourself or your own business</span></label></div>
+        <div class="row sub"><input type="checkbox" id="branded"><label for="branded" style="margin:0;font-weight:400">Branded content <span class="muted">– you are promoting another brand or a third party</span></label></div>
+        <div class="note" id="discloseNote"></div>
+      </div>
+
+      <p class="consent" id="consent"></p>
+      <button id="post" disabled>Post</button>
+      <div id="msg"></div>
+    </section>
+  </main>
+
+  <script>
+    const H = 'http://127.0.0.1:8787';
+    const $ = id => document.getElementById(id);
+    const LABELS = { PUBLIC_TO_EVERYONE: 'Everyone', MUTUAL_FOLLOW_FRIENDS: 'Friends', FOLLOWER_OF_CREATOR: 'Followers', SELF_ONLY: 'Only me' };
+    let creator = null;
+
+    async function api(path, body) {
+      const r = await fetch(H + path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+      const j = await r.json(); if (!r.ok) throw new Error(j.error || 'Request failed'); return j;
+    }
+
+    function showSetup(title, text, loginUrl) {
+      $('setup').hidden = false; $('app').hidden = true;
+      $('setupTitle').textContent = title; $('setupText').innerHTML = text;
+      $('connect').hidden = !loginUrl; if (loginUrl) $('connect').onclick = () => location.href = loginUrl;
+    }
+
+    async function start() {
+      let status;
+      try { status = await api('/status'); }
+      catch { return showSetup('Start the helper', 'Run <code>python3 marketing/tiktok_helper.py</code> on your Mac, then reload this page.'); }
+      if (!status.connected) return showSetup('Connect TikTok', 'Log in with the TikTok account you want to post to.', status.login_url);
+      try { creator = await api('/creator'); }
+      catch (e) { return showSetup('TikTok account unavailable', 'This account can’t post right now: ' + e.message + '. Try again later.', status.login_url); }
+
+      $('setup').hidden = true; $('app').hidden = false;
+      $('avatar').src = creator.creator_avatar_url; $('nickname').textContent = creator.creator_nickname;
+      $('who').textContent = '@' + creator.creator_username;
+      creator.privacy_level_options.forEach(p => { const o = document.createElement('option'); o.value = p; o.textContent = LABELS[p] || p; $('privacy').appendChild(o); });
+      [['comment', 'comment_disabled', 'rowComment'], ['duet', 'duet_disabled', 'rowDuet'], ['stitch', 'stitch_disabled', 'rowStitch']].forEach(([id, flag, row]) => {
+        if (creator[flag]) { $(id).disabled = true; $(row).classList.add('disabled'); }
+      });
+      const { videos } = await api('/videos');
+      videos.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; $('video').appendChild(o); });
+      loadVideo(); update();
+    }
+
+    function loadVideo() {
+      $('preview').src = H + '/media/' + encodeURIComponent($('video').value);
+      $('preview').onloadedmetadata = () => {
+        const d = $('preview').duration, max = creator.max_video_post_duration_sec;
+        $('duration').textContent = `${d.toFixed(1)}s` + (d > max ? ` · too long, this account can post up to ${max}s` : '');
+        update();
+      };
+    }
+
+    function update() {
+      const disclose = $('disclose').checked, yours = $('yourBrand').checked, branded = $('branded').checked;
+      $('discloseOpts').hidden = !disclose;
+      // Branded content can't be private
+      const onlyMe = [...$('privacy').options].find(o => o.value === 'SELF_ONLY');
+      if (onlyMe) { onlyMe.disabled = disclose && branded; onlyMe.textContent = disclose && branded ? 'Only me (not available for branded content)' : 'Only me'; }
+      if (disclose && branded && $('privacy').value === 'SELF_ONLY') $('privacy').value = '';
+      $('discloseNote').textContent = !disclose ? '' : branded ? 'Your video will be labeled “Paid partnership”.'
+        : yours ? 'Your video will be labeled “Promotional content”.' : 'Select at least one option.';
+      $('consent').innerHTML = disclose && branded
+        ? 'By posting, you agree to TikTok’s <a href="https://www.tiktok.com/legal/page/global/bc-policy/en" target="_blank">Branded Content Policy</a> and <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank">Music Usage Confirmation</a>.'
+        : 'By posting, you agree to TikTok’s <a href="https://www.tiktok.com/legal/page/global/music-usage-confirmation/en" target="_blank">Music Usage Confirmation</a>.';
+      const tooLong = $('preview').duration > (creator?.max_video_post_duration_sec || 1e9);
+      $('post').disabled = !$('privacy').value || !$('video').value || tooLong || (disclose && !yours && !branded);
+    }
+
+    async function post() {
+      $('post').disabled = true; $('msg').textContent = 'Uploading…';
+      const disclose = $('disclose').checked;
+      const post_info = {
+        title: $('title').value, privacy_level: $('privacy').value,
+        disable_comment: !$('comment').checked, disable_duet: !$('duet').checked, disable_stitch: !$('stitch').checked,
+        video_cover_timestamp_ms: 2400,
+        brand_content_toggle: disclose && $('branded').checked, brand_organic_toggle: disclose && $('yourBrand').checked,
+      };
+      try {
+        const { job } = await api('/post', { video: $('video').value, post_info });
+        const poll = async () => {
+          const s = await api('/job/' + job);
+          if (s.status === 'PUBLISH_COMPLETE') return $('msg').textContent = '✓ Posted. It may take a few minutes to appear on your profile.';
+          if (s.status === 'FAILED') { $('post').disabled = false; return $('msg').textContent = 'Post failed: ' + (s.fail_reason || 'unknown error'); }
+          $('msg').textContent = 'Processing… (' + (s.status || '').toLowerCase().replace(/_/g, ' ') + ')'; setTimeout(poll, 3000);
+        };
+        poll();
+      } catch (e) { $('post').disabled = false; $('msg').textContent = 'Post failed: ' + e.message; }
+    }
+
+    ['privacy', 'disclose', 'yourBrand', 'branded'].forEach(id => $(id).addEventListener('change', update));
+    $('video').addEventListener('change', loadVideo);
+    $('post').addEventListener('click', post);
+    start();
+  </script>
+</body>
+</html>
