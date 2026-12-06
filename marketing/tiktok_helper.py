@@ -53,6 +53,12 @@ class Handler(BaseHTTPRequestHandler):
                 self.reply(200, {"connected": connected, "login_url": tiktok.login_url()})
             elif self.path == "/creator":
                 self.reply(200, tiktok.creator_info())
+            elif self.path == "/stats":
+                u = tiktok.check(tiktok.http(f"{tiktok.API}/user/info/?fields=display_name,avatar_url,follower_count,likes_count,video_count",
+                                             headers=tiktok.auth()), "User info")["user"]
+                v = tiktok.check(tiktok.http(f"{tiktok.API}/video/list/?fields=id,title,create_time,view_count,like_count,comment_count,share_count",
+                                             {"max_count": 10}, headers=tiktok.auth()), "Video list")
+                self.reply(200, {"user": u, "videos": v.get("videos", [])})
             elif self.path == "/videos":
                 self.reply(200, {"videos": videos()})
             elif self.path.startswith("/media/"):
