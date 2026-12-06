@@ -36,7 +36,7 @@
     } else {
       document.getElementById('code').textContent = code;
       // If the local posting helper is running, hand it the code and go straight to the posting page.
-      fetch('http://127.0.0.1:8787/code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) })
+      fetch('http://localhost:8787/code', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) })
         .then(r => r.ok ? location.replace('tiktok-post.html') : null).catch(() => {});
       document.getElementById('copy').onclick = () => navigator.clipboard.writeText(code)
         .then(() => document.getElementById('copy').textContent = 'Copied ✓');
