@@ -4,6 +4,7 @@
     python3 marketing/tiktok.py code <CODE>      # finish login with the code from the callback page
     python3 marketing/tiktok.py stats [n]        # followers + per-video views/likes/comments/shares
     python3 marketing/tiktok.py upload <video.mp4>   # sends the video to your TikTok inbox as a draft
+    python3 marketing/tiktok.py post <video.mp4> "<caption>"   # posts directly (private until the app is audited)
 
 Secrets never live in this repo:
   ~/.config/coldtocooked/tiktok_app.txt     CLIENT_KEY=... / CLIENT_SECRET=...
@@ -15,7 +16,7 @@ CFG = os.path.expanduser("~/.config/coldtocooked")
 APP = dict(l.strip().split("=", 1) for l in open(f"{CFG}/tiktok_app.txt") if "=" in l)
 TOKENS = f"{CFG}/tiktok_tokens.json"
 REDIRECT = "https://jacksondeeter691-byte.github.io/Cold-to-Cooked-Website/tiktok-callback.html"
-SCOPES = "user.info.basic,user.info.stats,video.list,video.upload"
+SCOPES = "user.info.basic,user.info.stats,video.list,video.upload,video.publish"
 API = "https://open.tiktokapis.com/v2"
 
 
@@ -85,13 +86,29 @@ elif cmd == "stats":
         print(f"{d} {x.get('view_count', 0):>6} {x.get('like_count', 0):>5} {x.get('comment_count', 0):>4} "
               f"{x.get('share_count', 0):>6}  {(x.get('title') or '')[:45]}")
 
-elif cmd == "upload":
+elif cmd in ("upload", "post"):
     path = sys.argv[2]
     size = os.path.getsize(path)
     if size > 64 * 1024 * 1024:
         sys.exit("Video is over 64 MB; single-chunk upload only supports up to 64 MB.")
-    init = http(f"{API}/post/publish/inbox/video/init/", {"source_info": {"source": "FILE_UPLOAD", "video_size": size,
-                                                                           "chunk_size": size, "total_chunk_count": 1}}, headers=auth())
+    src = {"source": "FILE_UPLOAD", "video_size": size, "chunk_size": size, "total_chunk_count": 1}
+    if cmd == "post":
+        # TikTok requires reading the creator's allowed privacy levels before a direct post.
+        # Unaudited (sandbox) apps only get SELF_ONLY; switch to Everyone in the app afterwards.
+        ci = http(f"{API}/post/publish/creator_info/query/", {}, headers=auth())
+        opts = ci.get("data", {}).get("privacy_level_options", [])
+        if not opts:
+            sys.exit(f"Creator info failed: {ci.get('error')}")
+        # Unaudited apps get "unaudited_client_can_only_post_to_private_accounts" for anything but
+        # SELF_ONLY. Set TIKTOK_AUDITED=1 once TikTok approves the app to post publicly.
+        privacy = "PUBLIC_TO_EVERYONE" if os.environ.get("TIKTOK_AUDITED") and "PUBLIC_TO_EVERYONE" in opts else "SELF_ONLY"
+        caption = sys.argv[3] if len(sys.argv) > 3 else ""
+        init = http(f"{API}/post/publish/video/init/", {"post_info": {"title": caption, "privacy_level": privacy,
+                    "disable_duet": False, "disable_comment": False, "disable_stitch": False,
+                    "video_cover_timestamp_ms": 2400}, "source_info": src}, headers=auth())
+        print("privacy:", privacy)
+    else:
+        init = http(f"{API}/post/publish/inbox/video/init/", {"source_info": src}, headers=auth())
     if init.get("error", {}).get("code") not in (None, "ok"):
         sys.exit(f"Upload init failed: {init['error']}")
     up, pid = init["data"]["upload_url"], init["data"]["publish_id"]
@@ -104,7 +121,7 @@ elif cmd == "upload":
         if s.get("status") in ("SEND_TO_USER_INBOX", "PUBLISH_COMPLETE", "FAILED"):
             break
         time.sleep(5)
-    print("Open TikTok on your phone: the draft is in your inbox notifications.")
+    print("Posted to your profile." if cmd == "post" else "Open TikTok on your phone: the draft is in your inbox notifications.")
 
 else:
     sys.exit(__doc__)
