@@ -12,7 +12,7 @@
     body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
     header { display: flex; align-items: center; justify-content: space-between; padding: 16px 24px; border-bottom: 1px solid rgba(255,255,255,.08); }
     header b { color: var(--gold); }
-    main { max-width: 960px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 300px 1fr; gap: 28px; }
+    main { max-width: 980px; margin: 0 auto; padding: 24px; display: grid; grid-template-columns: 300px 1fr; gap: 28px; }
     @media (max-width: 760px) { main { grid-template-columns: 1fr; } }
     .card { background: var(--surface); border: 1px solid rgba(255,255,255,.08); border-radius: 14px; padding: 18px; }
     video { width: 100%; border-radius: 12px; background: #000; aspect-ratio: 9/16; }
@@ -54,6 +54,11 @@
         <select id="video"></select>
         <video id="preview" controls playsinline muted></video>
         <div class="muted" id="duration"></div>
+      </div>
+      <div class="card" style="margin-top:16px">
+        <div class="label" style="margin-top:0">Your TikTok stats</div>
+        <div class="muted" id="totals"></div>
+        <table id="recent" style="width:100%;font-size:.8rem;margin-top:8px;border-collapse:collapse"></table>
       </div>
     </section>
 
@@ -120,11 +125,21 @@
       });
       const { videos } = await api('/videos');
       videos.forEach(v => { const o = document.createElement('option'); o.value = v; o.textContent = v; $('video').appendChild(o); });
-      loadVideo(); update();
+      loadVideo(); update(); loadStats();
+    }
+
+    async function loadStats() {
+      try {
+        const { user, videos } = await api('/stats');
+        $('totals').textContent = `${user.follower_count} followers · ${user.likes_count} likes · ${user.video_count} videos`;
+        $('recent').innerHTML = '<tr class="muted"><td>Recent</td><td>Views</td><td>Likes</td></tr>' + videos.slice(0, 6).map(v =>
+          `<tr><td style="padding:4px 6px 4px 0">${(v.title || '').slice(0, 28)}…</td><td>${v.view_count}</td><td>${v.like_count}</td></tr>`).join('');
+      } catch (e) { $('totals').textContent = 'Stats unavailable: ' + e.message; }
     }
 
     function loadVideo() {
-      $('preview').src = H + '/media/' + encodeURIComponent($('video').value);
+      fetch(H + '/media/' + encodeURIComponent($('video').value)).then(r => r.blob())
+        .then(b => { if ($('preview').src.startsWith('blob:')) URL.revokeObjectURL($('preview').src); $('preview').src = URL.createObjectURL(b); });
       $('preview').onloadedmetadata = () => {
         const d = $('preview').duration, max = creator.max_video_post_duration_sec;
         $('duration').textContent = `${d.toFixed(1)}s` + (d > max ? ` · too long, this account can post up to ${max}s` : '');
