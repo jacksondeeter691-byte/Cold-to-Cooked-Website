@@ -96,7 +96,9 @@ class Handler(BaseHTTPRequestHandler):
                     def log(line):
                         JOBS[job] = {"status": line.split()[1] if len(line.split()) > 1 else line}
                     try:
-                        s = tiktok.send_video(os.path.join(VIDEOS, name), b["post_info"], log=log)
+                        # mode "draft" sends to the TikTok inbox (video.upload); otherwise direct post (video.publish)
+                        info = None if b.get("mode") == "draft" else b["post_info"]
+                        s = tiktok.send_video(os.path.join(VIDEOS, name), info, log=log)
                         JOBS[job] = {"status": s.get("status"), "fail_reason": s.get("fail_reason")}
                     except Exception as e:
                         JOBS[job] = {"status": "FAILED", "fail_reason": str(e)}
