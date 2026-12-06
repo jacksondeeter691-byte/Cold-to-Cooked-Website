@@ -87,6 +87,8 @@
 
       <p class="consent" id="consent"></p>
       <button id="post" disabled>Post</button>
+      <button id="draft" class="secondary">Send to TikTok drafts instead</button>
+      <div class="muted" style="margin-top:6px">Drafts go to your TikTok inbox so you can edit and post from the app.</div>
       <div id="msg"></div>
     </section>
   </main>
@@ -163,8 +165,8 @@
       $('post').disabled = !$('privacy').value || !$('video').value || tooLong || (disclose && !yours && !branded);
     }
 
-    async function post() {
-      $('post').disabled = true; $('msg').textContent = 'Uploading…';
+    async function post(mode) {
+      $('post').disabled = true; $('draft').disabled = true; $('msg').textContent = 'Uploading…';
       const disclose = $('disclose').checked;
       const post_info = {
         title: $('title').value, privacy_level: $('privacy').value,
@@ -173,20 +175,22 @@
         brand_content_toggle: disclose && $('branded').checked, brand_organic_toggle: disclose && $('yourBrand').checked,
       };
       try {
-        const { job } = await api('/post', { video: $('video').value, post_info });
+        const { job } = await api('/post', { video: $('video').value, post_info, mode });
         const poll = async () => {
           const s = await api('/job/' + job);
           if (s.status === 'PUBLISH_COMPLETE') return $('msg').textContent = '✓ Posted. It may take a few minutes to appear on your profile.';
-          if (s.status === 'FAILED') { $('post').disabled = false; return $('msg').textContent = 'Post failed: ' + (s.fail_reason || 'unknown error'); }
+          if (s.status === 'SEND_TO_USER_INBOX') { $('draft').disabled = false; return $('msg').textContent = '✓ Sent to your TikTok inbox. Open TikTok to edit and post it.'; }
+          if (s.status === 'FAILED') { $('post').disabled = false; $('draft').disabled = false; return $('msg').textContent = 'Post failed: ' + (s.fail_reason || 'unknown error'); }
           $('msg').textContent = 'Processing… (' + (s.status || '').toLowerCase().replace(/_/g, ' ') + ')'; setTimeout(poll, 3000);
         };
         poll();
-      } catch (e) { $('post').disabled = false; $('msg').textContent = 'Post failed: ' + e.message; }
+      } catch (e) { $('post').disabled = false; $('draft').disabled = false; $('msg').textContent = 'Post failed: ' + e.message; }
     }
 
     ['privacy', 'disclose', 'yourBrand', 'branded'].forEach(id => $(id).addEventListener('change', update));
     $('video').addEventListener('change', loadVideo);
-    $('post').addEventListener('click', post);
+    $('post').addEventListener('click', () => post('direct'));
+    $('draft').addEventListener('click', () => post('draft'));
     start();
   </script>
 </body>
