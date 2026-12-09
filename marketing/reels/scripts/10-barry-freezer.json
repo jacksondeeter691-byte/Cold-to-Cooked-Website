@@ -1,0 +1,35 @@
+{
+  "title": "Barry: bananas in the freezer",
+  "template": "reel-character.html",
+  "tts": "gemini",
+  "voice": "Achird",
+  "speakers": {
+    "narrator": { "voice": "Achird" },
+    "barry": { "voice": "Fenrir", "style": "Say this like a panicky, dramatic cartoon banana: fast, funny, over the top" }
+  },
+  "series": "DAY 5/30",
+  "hook": "Bananas in the freezer? 🍌🧊",
+  "pin": "Follow for daily food myths 🍌",
+  "endFollow": "Follow for Day 6 🍌",
+  "musicVolume": 0.16,
+  "coverAt": 2.4,
+  "caption": "Day 5/30: Barry meets the freezer 🍌🧊 Peel brown bananas, slice them, and freeze them for up to 3 months. Blend them straight from frozen and you get one-ingredient ice cream. Follow for Day 6 (Barry meets the oven 😳) and comment COOK for the app that tells you what to make before food goes bad 📸 #foodhacks #bananas #nicecream #foodwaste #healthydessert",
+  "scenes": [
+    { "speaker": "narrator", "bg": "kitchen", "mood": "normal",
+      "stamp": { "type": "myth", "text": "Freezing ruins bananas" },
+      "say": "Everyone throws out bananas once they turn brown." },
+    { "speaker": "barry", "bg": "freezer", "mood": "panic",
+      "say": "The FREEZER?! The fridge was cold, this is worse!" },
+    { "speaker": "narrator", "bg": "freezer", "mood": "cold",
+      "stamp": { "type": "truth", "text": "Frozen bananas last 3 months" },
+      "say": "Peel them first. Frozen, they last up to three months." },
+    { "speaker": "barry", "bg": "freezer", "mood": "cold",
+      "say": "Three MONTHS? I'm gonna be a popsicle!" },
+    { "speaker": "narrator", "bg": "freezer", "mood": "shock",
+      "say": "Close. Blend them frozen and you get one ingredient ice cream." },
+    { "speaker": "barry", "bg": "freezer", "mood": "cool",
+      "say": "So I'm not frozen. I'm dessert." },
+    { "speaker": "narrator", "bg": "kitchen", "mood": "happy", "kind": "end", "tail": 1.2,
+      "say": "Follow for day six, when Barry meets the oven. Comment cook for the app." }
+  ]
+}

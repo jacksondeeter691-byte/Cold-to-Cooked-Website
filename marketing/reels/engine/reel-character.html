@@ -30,6 +30,11 @@
   #fridge .light { position: absolute; left: 50%; top: -200px; width: 900px; height: 700px; margin-left: -450px; border-radius: 50%;
     background: radial-gradient(circle, rgba(255,255,255,.95), transparent 65%); }
   #fridge .shelf { position: absolute; left: 0; right: 0; height: 22px; background: rgba(255,255,255,.75); box-shadow: 0 10px 18px rgba(40,110,160,.25); }
+  #freezer { background: linear-gradient(180deg, #E3F4FF 0%, #9FD0F2 55%, #6FAFE0 100%); }
+  #freezer .frost { position: absolute; inset: 0; background: radial-gradient(circle at 10% 8%, rgba(255,255,255,.9), transparent 22%),
+    radial-gradient(circle at 92% 14%, rgba(255,255,255,.85), transparent 20%), radial-gradient(circle at 50% 100%, rgba(255,255,255,.6), transparent 40%); }
+  #freezer .shelf { position: absolute; left: 0; right: 0; height: 26px; background: rgba(255,255,255,.85); box-shadow: 0 10px 18px rgba(20,80,140,.3); }
+  #freezer .ice { position: absolute; width: 150px; height: 110px; border-radius: 18px; background: rgba(255,255,255,.55); border: 5px solid rgba(255,255,255,.9); }
   .flake { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: #fff; opacity: .8; }
 
   /* top */
@@ -70,7 +75,11 @@
 <body>
 <div id="stage">
   <div class="set" id="kitchen"><div class="tiles"></div><div class="window"></div><div class="edge"></div></div>
-  <div class="set" id="fridge"><div class="light"></div><div class="shelf" style="top:600px"></div><div class="shelf" style="top:1420px"></div><div id="flakes"></div></div>
+  <div class="set" id="fridge"><div class="light"></div><div class="shelf" style="top:600px"></div><div class="shelf" style="top:1420px"></div></div>
+
+  <div class="set" id="freezer"><div class="frost"></div><div class="shelf" style="top:1420px"></div>
+    <div class="ice" style="left:70px;top:1260px"></div><div class="ice" style="left:860px;top:1250px;transform:rotate(8deg)"></div></div>
+  <div id="flakes"></div>
 
   <div id="series"></div>
   <div id="hook"></div>
@@ -171,16 +180,17 @@ window.seek = function (t) {
   // sets crossfade
   const bg = s.bg || 'kitchen', prev = SCENES[SCENES.indexOf(s) - 1];
   const f = prev && (prev.bg || 'kitchen') !== bg ? P(lt, 0, .4) : 1;
-  $('kitchen').style.opacity = bg === 'kitchen' ? f : 1 - f;
-  $('fridge').style.opacity = bg === 'fridge' ? f : 1 - f;
+  const pbg = prev ? (prev.bg || 'kitchen') : bg;
+  ['kitchen', 'fridge', 'freezer'].forEach(id => { $(id).style.opacity = id === bg ? f : id === pbg ? 1 - f : 0; });
   [...document.querySelectorAll('.flake')].forEach(el => {
     const y = (+el.dataset.o + t * +el.dataset.s) % 1920;
     el.style.transform = `translate(${+el.dataset.x + Math.sin(t + +el.dataset.o) * 20}px, ${y}px)`;
+    el.style.opacity = bg === 'kitchen' ? 0 : .8;
   });
 
   // Barry body: idle bob, panic shake, squash with his voice
   const v = talking ? loud(s, lt) : 0;
-  const shake = mood === 'panic' ? Math.sin(t * 55) * 10 : 0;
+  const shake = mood === 'panic' ? Math.sin(t * 55) * 10 : mood === 'cold' ? Math.sin(t * 90) * 4 : 0;
   const bob = Math.sin(t * 4) * 8;
   const pop = s.kind === 'end' ? 1 - .5 * P(lt, 0, .5) : 1;
   $('barry').style.transform = `translate(${shake}px, ${bob - v * 10}px) scale(${(1 + v * .04) * pop}, ${(1 - v * .03) * pop}) rotate(${mood === 'cool' ? -4 : 0}deg)`;
@@ -195,20 +205,21 @@ window.seek = function (t) {
 
   // mouth: lip-sync when talking, O when shocked, smile when happy/cool and quiet
   const quietHappy = !talking && (mood === 'happy' || mood === 'cool');
-  $('mouth').setAttribute('ry', talking ? 5 + v * 34 : mood === 'shock' ? 26 : mood === 'panic' ? 14 : 5);
+  $('mouth').setAttribute('ry', talking ? 5 + v * 34 : mood === 'shock' ? 26 : mood === 'panic' ? 14 : mood === 'cold' ? 4 + Math.abs(Math.sin(t * 40)) * 8 : 5);
   $('mouth').setAttribute('rx', mood === 'shock' && !talking ? 24 : 34);
   $('mouth').style.opacity = quietHappy ? 0 : 1;
   $('smile').style.opacity = quietHappy ? 1 : 0;
 
   $('sweat').style.opacity = mood === 'panic' ? 1 : 0;
   $('sweat').style.transform = `translateY(${(t * 120) % 60}px)`;
-  $('blush').style.opacity = mood === 'happy' || mood === 'cool' ? .9 : 0;
+  $('blush').style.opacity = mood === 'happy' || mood === 'cool' || mood === 'cold' ? .9 : 0;
+  [...$('blush').children].forEach(c => c.setAttribute('fill', mood === 'cold' ? '#8FD3FF' : '#FF8FA3'));
   const sh = mood === 'cool' ? P(lt, .1, .5, back) : 0;
   $('shades').style.opacity = sh ? 1 : 0; $('eyes').style.opacity = sh > .8 ? 0 : 1; $('shades').style.transform = `translateY(${(1 - sh) * -140}px)`;
   const wave = mood === 'panic' ? Math.sin(t * 40) * 25 : mood === 'happy' ? Math.sin(t * 8) * 15 : Math.sin(t * 3) * 4;
   $('armL').style.transformOrigin = '122px 330px'; $('armL').style.transform = `rotate(${wave}deg)`;
   $('armR').style.transformOrigin = '282px 330px'; $('armR').style.transform = `rotate(${mood === 'cool' ? -70 : -wave}deg)`;
-  $('ripe').style.opacity = bg === 'fridge' && mood !== 'panic' ? .9 : .55;
+  $('ripe').style.opacity = bg !== 'kitchen' && mood !== 'panic' ? .9 : .55;
 
   // stamp
   const st = $('stamp');
