@@ -1,0 +1,14 @@
+{
+  "slides": [
+    {"kind": "cover", "photo": "photos/fridge.jpg", "kicker": "RANKED", "head": "5 fridge dinners ranked by *effort*", "sub": "#1 takes 10 minutes and one pan."},
+    {"kind": "stake", "photo": "bg/counter.png", "dim": true, "head": "Your fridge already has *dinner* in it.", "sub": "Every one of these uses the stuff that's about to go bad. No grocery run."},
+    {"kind": "item", "photo": "photos/omelette.jpg", "rank": "#5", "title": "Anything frittata", "meta": ["20 min", "1 oven-safe pan"], "why": "Most time, but mostly hands-off. Whisk eggs, add *any veggies and cheese*, bake 10 to 12 min at 400°F."},
+    {"kind": "item", "photo": "photos/fried-rice.jpg", "rank": "#4", "title": "Clean-out fried rice", "meta": ["15 min", "1 pan"], "why": "The most chopping. Use *cold leftover rice*. It fries crispy instead of turning to mush."},
+    {"kind": "item", "photo": "photos/pasta.jpg", "rank": "#3", "title": "Pantry pasta", "meta": ["15 min", "1 pot + 1 pan"], "why": "Pasta, garlic, oil, cheese. A splash of *pasta water* is what makes it silky."},
+    {"kind": "item", "photo": "photos/quesadilla.jpg", "rank": "#2", "title": "Whatever-you-have quesadillas", "meta": ["10 min", "1 pan"], "why": "Any leftover protein works. Put *cheese on both sides* of the filling so it holds together."},
+    {"kind": "item", "photo": "photos/grilled-cheese.jpg", "rank": "#1", "title": "Loaded grilled cheese", "meta": ["10 min", "1 pan"], "why": "Bread, any cheese, any extras. *Mayo on the outside* browns better than butter."},
+    {"kind": "recap", "photo": "bg/pot.png", "dim": true, "head": "Screenshot this 📸", "items": [["#1", "Grilled cheese", "10 min"], ["#2", "Quesadillas", "10 min"], ["#3", "Pantry pasta", "15 min"], ["#4", "Fried rice", "15 min"], ["#5", "Frittata", "20 min"]]},
+    {"kind": "cta", "head": "Want all 5 *full recipes*?", "word": "PLAN", "sub": "Comment PLAN and I'll DM you the free 5-dinner fridge plan."}
+  ],
+  "caption": "5 dinners you can make from what's already in your fridge, ranked from most effort to least.\n\nWhich one are you making tonight? Comment PLAN and I'll send you all 5 full recipes for free 📩\n\n#easydinner #fridgecleanout #cookingtips"
+}

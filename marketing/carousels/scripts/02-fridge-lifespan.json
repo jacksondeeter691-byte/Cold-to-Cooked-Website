@@ -1,0 +1,13 @@
+{
+  "slides": [
+    {"kind": "cover", "photo": "photos/fridge.jpg", "kicker": "RANKED", "head": "How long your fridge food *actually* lasts", "sub": "#4 is the one people throw out way too early."},
+    {"kind": "stake", "photo": "bg/cook.png", "dim": true, "head": "Most food gets tossed *before* it goes bad.", "sub": "Here's the real timeline once it's opened or cooked, from shortest to longest."},
+    {"kind": "item", "photo": "photos/fried-rice.jpg", "rank": "#1", "title": "Cooked leftovers", "meta": ["3 to 4 days"], "why": "Rice, chicken, pasta, all of it. This is the one to *actually watch*. Use it or freeze it."},
+    {"kind": "item", "photo": "photos/yogurt.jpg", "rank": "#2", "title": "Opened yogurt", "meta": ["1 to 2 weeks"], "why": "Liquid on top is just whey. *Stir it back in.* Toss it if you see mold."},
+    {"kind": "item", "photo": "photos/hard-cheese.jpg", "rank": "#3", "title": "Opened hard cheese", "meta": ["3 to 4 weeks"], "why": "Cheddar, parmesan, swiss. Small mold spot? *Cut off an inch around it* and the rest is fine."},
+    {"kind": "item", "photo": "photos/eggs.jpg", "rank": "#4", "title": "Eggs", "meta": ["3 to 5 weeks"], "why": "Way longer than most people think. Keep them *in the carton*, not the door."},
+    {"kind": "recap", "photo": "bg/counter.png", "dim": true, "head": "Save this for your fridge 📸", "items": [["1", "Leftovers", "3–4 days"], ["2", "Yogurt", "1–2 wks"], ["3", "Hard cheese", "3–4 wks"], ["4", "Eggs", "3–5 wks"]], "sub": "Times from the USDA FoodKeeper."},
+    {"kind": "cta", "head": "Got food about to *go bad*?", "word": "PLAN", "sub": "Comment PLAN for 5 free dinners that use it up."}
+  ],
+  "caption": "How long fridge food actually lasts once it's opened or cooked. Most of it gets thrown out way too early.\n\nSave this for the next time you're about to toss something. Comment PLAN and I'll send you 5 free dinners that use it up 📩\n\n#foodwaste #kitchentips #fridgeorganization"
+}

@@ -1,0 +1,12 @@
+{
+  "slides": [
+    {"kind": "cover", "photo": "photos/fried-rice.jpg", "kicker": "THE FORMULA", "head": "4 random leftovers → *dinner*", "sub": "Add one piece per slide. Works with almost any fridge."},
+    {"kind": "stack", "photo": "bg/flame.png", "dim": true, "head": "Start with a *base*", "piece": ["Base", "Leftover rice"], "sub": "Rice, pasta, tortillas, bread or potatoes. Whatever's sitting there."},
+    {"kind": "stack", "photo": "bg/flame.png", "dim": true, "head": "Add a *protein*", "piece": ["Protein", "2 eggs"], "sub": "Eggs, leftover chicken, beans or tofu."},
+    {"kind": "stack", "photo": "bg/flame.png", "dim": true, "head": "Add something *green*", "piece": ["Green", "Frozen peas"], "sub": "Spinach, peppers, onion, frozen veg. The sad-looking stuff counts."},
+    {"kind": "stack", "photo": "bg/flame.png", "dim": true, "head": "Add something *sharp*", "piece": ["Sharp", "Soy sauce"], "sub": "Soy sauce, lemon, hot sauce or vinegar. This is what makes it taste finished."},
+    {"kind": "item", "photo": "photos/fried-rice.jpg", "rank": "Done.", "title": "Clean-out fried rice", "meta": ["15 min", "1 pan"], "why": "Same formula works for frittatas, quesadillas and pasta. *Swap any piece* for what you have."},
+    {"kind": "cta", "head": "Want 5 dinners built *this way*?", "word": "PLAN", "sub": "Comment PLAN and I'll DM you the free fridge plan."}
+  ],
+  "caption": "The formula for turning random leftovers into dinner: a base, a protein, something green, something sharp.\n\nWhat's in your fridge right now? Comment PLAN and I'll send you 5 free dinners built this way 📩\n\n#leftovers #easydinner #cookinghacks"
+}
