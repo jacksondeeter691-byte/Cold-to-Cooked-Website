@@ -1,0 +1,74 @@
+{
+  "title": "ColdToCooked launch video",
+  "template": "reel-launch.html",
+  "tts": "gemini",
+  "voice": "Achird",
+  "musicVolume": 0.2,
+  "coverAt": 4.0,
+  "caption": "Meet ColdToCooked 🧊➡️🍳 Snap a photo of your fridge and get recipes you can make tonight, plus calories, protein, a meal planner and an expiry tracker. Built by a solo teen developer. Free on the App Store, comment COOK for the link 📸 #appstore #cookingapp #whattocook #mealprep #indiedev",
+  "scenes": [
+    {
+      "kind": "hook",
+      "photo": "fridge.jpg",
+      "head": "Full fridge. *Nothing* to eat?",
+      "say": "Full fridge, and nothing to eat?"
+    },
+    {
+      "kind": "icon",
+      "head": "Meet ColdToCooked",
+      "sub": "Your fridge, turned into dinner.",
+      "say": "Meet ColdToCooked."
+    },
+    {
+      "kind": "phone",
+      "screen": "scan.jpg",
+      "head": "*Snap* your fridge",
+      "sub": "AI finds every ingredient",
+      "tap": [
+        100,
+        690,
+        0.9
+      ],
+      "say": "Snap a photo of your fridge, and AI finds every ingredient.",
+      "tail": 0.9
+    },
+    {
+      "kind": "phone",
+      "screen": "saved.jpg",
+      "head": "Get *dinner* ideas",
+      "sub": "3 to 5 recipes from what you have",
+      "say": "Get three to five recipes you can make tonight.",
+      "tail": 0.9
+    },
+    {
+      "kind": "phone",
+      "screen": "health.jpg",
+      "head": "Hit your *protein*",
+      "sub": "Calories, protein and water",
+      "say": "Track your calories and protein.",
+      "tail": 0.9
+    },
+    {
+      "kind": "phone",
+      "screen": "planner.jpg",
+      "head": "Plan your *week*",
+      "sub": "Meal planner and shopping list",
+      "say": "Plan your whole week.",
+      "tail": 0.9
+    },
+    {
+      "kind": "phone",
+      "screen": "expiry.jpg",
+      "head": "Waste *nothing*",
+      "sub": "Know what expires first",
+      "say": "And stop throwing food away.",
+      "tail": 0.9
+    },
+    {
+      "kind": "end",
+      "head": "",
+      "tail": 2.0,
+      "say": "ColdToCooked. Free on the App Store."
+    }
+  ]
+}
