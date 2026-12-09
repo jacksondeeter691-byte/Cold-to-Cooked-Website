@@ -1,0 +1,201 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>5 Dinners From What's Already in Your Fridge – ColdToCooked</title>
+<style>
+  @page { size: Letter; margin: 0; }
+  :root { --gold: #EDB821; --ink: #141414; --muted: #6B6B6B; --cream: #FFF8E7; --line: #EFE6CC; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Inter', -apple-system, 'Helvetica Neue', sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .page { width: 8.5in; height: 11in; padding: .6in .65in; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+  .page:last-child { page-break-after: auto; }
+  .foot { position: absolute; bottom: .35in; left: .65in; right: .65in; display: flex; justify-content: space-between; font-size: 9pt; color: var(--muted); }
+
+  /* cover */
+  .cover { background: #0E0E0E; color: #fff; padding: 0; }
+  .cover .photo { height: 5.6in; background: url(../reels/assets/photos/fridge.jpg) center/cover; position: relative; }
+  .cover .photo::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(14,14,14,0) 40%, #0E0E0E 100%); }
+  .cover .body { padding: .2in .7in; }
+  .tag { display: inline-block; background: var(--gold); color: #000; font-weight: 800; font-size: 10pt; letter-spacing: .08em; padding: 5px 12px; border-radius: 6px; }
+  .cover h1 { font-size: 46pt; line-height: 1.02; letter-spacing: -.02em; margin: 18px 0 14px; font-weight: 900; }
+  .cover h1 span { color: var(--gold); }
+  .cover p { font-size: 13pt; color: rgba(255,255,255,.75); line-height: 1.5; max-width: 6.2in; }
+  .cover .brand { position: absolute; bottom: .5in; left: .7in; display: flex; align-items: center; gap: 12px; font-weight: 800; font-size: 13pt; }
+  .cover .brand img { width: 44px; height: 44px; border-radius: 11px; }
+
+  /* intro */
+  h2 { font-size: 26pt; letter-spacing: -.02em; font-weight: 900; margin-bottom: 10px; }
+  .lead { font-size: 12pt; color: var(--muted); line-height: 1.55; margin-bottom: 22px; }
+  .formula { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 18px 0 26px; }
+  .formula div { background: var(--cream); border: 2px solid var(--line); border-radius: 14px; padding: 14px; }
+  .formula b { display: block; font-size: 13pt; margin-bottom: 4px; }
+  .formula span { font-size: 10pt; color: var(--muted); line-height: 1.4; }
+  .check { list-style: none; font-size: 11.5pt; line-height: 1.5; }
+  .check li { padding: 9px 0 9px 34px; border-bottom: 1px solid var(--line); position: relative; }
+  .check li::before { content: ''; position: absolute; left: 0; top: 10px; width: 18px; height: 18px; border: 2px solid var(--ink); border-radius: 5px; }
+
+  /* recipe page */
+  .hero { height: 3.3in; border-radius: 18px; background-size: cover; background-position: center; margin-bottom: 20px; position: relative; }
+  .num { position: absolute; top: 14px; left: 14px; background: var(--gold); font-weight: 900; font-size: 12pt; padding: 6px 12px; border-radius: 8px; }
+  .meta { display: flex; gap: 10px; margin: 6px 0 16px; }
+  .meta span { font-size: 9.5pt; font-weight: 700; background: var(--cream); border: 1px solid var(--line); padding: 4px 10px; border-radius: 99px; }
+  .cols { display: grid; grid-template-columns: 2.6in 1fr; gap: 26px; }
+  h3 { font-size: 10pt; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+  ul.ing { list-style: none; font-size: 11pt; line-height: 1.45; }
+  ul.ing li { padding: 5px 0; border-bottom: 1px solid var(--line); }
+  ul.ing li i { color: var(--muted); font-style: normal; font-size: 9.5pt; display: block; }
+  ol.steps { font-size: 11pt; line-height: 1.5; padding-left: 20px; }
+  ol.steps li { margin-bottom: 8px; padding-left: 4px; }
+  .tip { margin-top: 16px; background: #0E0E0E; color: #fff; border-radius: 14px; padding: 14px 16px; font-size: 10.5pt; line-height: 1.45; }
+  .tip b { color: var(--gold); }
+
+  /* cta */
+  .cta { background: #0E0E0E; color: #fff; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; }
+  .cta img { width: 130px; height: 130px; border-radius: 30px; box-shadow: 0 0 60px rgba(237,184,33,.45); margin-bottom: 26px; }
+  .cta h2 { font-size: 34pt; max-width: 6in; }
+  .cta h2 span { color: var(--gold); }
+  .cta p { font-size: 13pt; color: rgba(255,255,255,.75); max-width: 5.4in; line-height: 1.55; margin: 14px 0 26px; }
+  .cta .btn { background: var(--gold); color: #000; font-weight: 900; font-size: 15pt; padding: 14px 30px; border-radius: 14px; text-decoration: none; }
+  .cta .small { margin-top: 16px; font-size: 10pt; color: rgba(255,255,255,.55); }
+  .cta .foot { color: rgba(255,255,255,.4); }
+</style>
+</head>
+<body>
+
+<!-- 1. Cover -->
+<section class="page cover">
+  <div class="photo"></div>
+  <div class="body">
+    <div class="tag">FREE FRIDGE CLEANOUT PLAN</div>
+    <h1>5 dinners from what's <span>already</span> in your fridge</h1>
+    <p>No grocery run. No new recipes to memorize. Five flexible dinners you can make tonight from the stuff that's about to go bad.</p>
+  </div>
+  <div class="brand"><img src="../reels/assets/app-icon.jpg"> ColdToCooked</div>
+</section>
+
+<!-- 2. How it works -->
+<section class="page">
+  <h2>The fridge-cleanout formula</h2>
+  <p class="lead">Almost every easy dinner is the same four parts. If your fridge has one thing from each column, you have a meal. These five dinners are built on this formula, so you can swap in whatever you have.</p>
+  <div class="formula">
+    <div><b>1. A base</b><span>rice, pasta, tortillas, bread, potatoes</span></div>
+    <div><b>2. A protein</b><span>eggs, chicken, beans, tuna, tofu, cheese</span></div>
+    <div><b>3. Something green</b><span>spinach, peas, peppers, herbs, frozen veg</span></div>
+    <div><b>4. Something sharp</b><span>lemon, soy sauce, hot sauce, vinegar, salsa</span></div>
+  </div>
+  <h2 style="font-size:18pt">5-minute fridge check</h2>
+  <p class="lead" style="margin-bottom:8px">Before you cook, pull these out and use them first:</p>
+  <ul class="check">
+    <li>Leftover cooked rice or pasta (use within 3 to 4 days of cooking)</li>
+    <li>Cheese ends, half-used blocks and shredded bags</li>
+    <li>Veggies starting to soften: peppers, spinach, onions, zucchini</li>
+    <li>Leftover cooked meat or chicken (use within 3 to 4 days)</li>
+    <li>Open jars: salsa, pesto, sauces</li>
+    <li>Eggs, tortillas and bread near their date</li>
+  </ul>
+  <div class="foot"><span>ColdToCooked · 5 Dinner Fridge Plan</span><span>2</span></div>
+</section>
+
+<!-- 3-7. Dinners -->
+<section class="page">
+  <div class="hero" style="background-image:url(../reels/assets/photos/fried-rice.jpg)"><div class="num">DINNER 1</div></div>
+  <h2>Clean-out fried rice</h2>
+  <div class="meta"><span>15 min</span><span>1 pan</span><span>serves 2</span></div>
+  <div class="cols">
+    <div><h3>You need</h3><ul class="ing">
+      <li>2 cups cooked rice <i>day-old is best</i></li><li>2 eggs</li><li>1 to 2 cups any veggies <i>frozen peas, peppers, onion, carrots</i></li>
+      <li>Any leftover protein <i>chicken, ham, tofu, optional</i></li><li>2 tbsp soy sauce</li><li>1 tbsp oil</li></ul></div>
+    <div><h3>Steps</h3><ol class="steps">
+      <li>Heat oil in a large pan over medium-high heat. Cook the veggies 3 to 4 minutes.</li>
+      <li>Push everything to one side, crack in the eggs and scramble until just set.</li>
+      <li>Add the cold rice and any protein. Press it flat and let it crisp for a minute before stirring.</li>
+      <li>Add soy sauce, stir, and cook until hot all the way through.</li></ol>
+      <div class="tip"><b>Why day-old rice?</b> Cold rice is drier, so it fries crispy instead of turning mushy.</div></div>
+  </div>
+  <div class="foot"><span>ColdToCooked · 5 Dinner Fridge Plan</span><span>3</span></div>
+</section>
+
+<section class="page">
+  <div class="hero" style="background-image:url(../reels/assets/photos/omelette.jpg)"><div class="num">DINNER 2</div></div>
+  <h2>Anything frittata</h2>
+  <div class="meta"><span>20 min</span><span>1 oven-safe pan</span><span>serves 2 to 3</span></div>
+  <div class="cols">
+    <div><h3>You need</h3><ul class="ing">
+      <li>6 eggs</li><li>1/4 cup milk <i>or water</i></li><li>1 to 2 cups cooked or soft veggies</li>
+      <li>1/2 cup any cheese</li><li>Leftover meat <i>optional</i></li><li>Salt and pepper</li></ul></div>
+    <div><h3>Steps</h3><ol class="steps">
+      <li>Heat the oven to 400°F. Whisk eggs, milk, salt and pepper.</li>
+      <li>Warm the veggies (and meat) in an oven-safe pan with a little oil.</li>
+      <li>Pour in the eggs, sprinkle the cheese, and cook on the stove 2 minutes until the edges set.</li>
+      <li>Bake 10 to 12 minutes, until the middle is set.</li></ol>
+      <div class="tip"><b>Best for:</b> the last handful of spinach, half an onion, and cheese ends. Leftovers make a great lunch.</div></div>
+  </div>
+  <div class="foot"><span>ColdToCooked · 5 Dinner Fridge Plan</span><span>4</span></div>
+</section>
+
+<section class="page">
+  <div class="hero" style="background-image:url(../reels/assets/photos/quesadilla.jpg)"><div class="num">DINNER 3</div></div>
+  <h2>Whatever-you-have quesadillas</h2>
+  <div class="meta"><span>10 min</span><span>1 pan</span><span>serves 2</span></div>
+  <div class="cols">
+    <div><h3>You need</h3><ul class="ing">
+      <li>4 tortillas</li><li>1 cup shredded cheese</li><li>Any protein <i>beans, chicken, eggs</i></li>
+      <li>Any veggies <i>peppers, onion, spinach, corn</i></li><li>Salsa or sour cream <i>to dip</i></li></ul></div>
+    <div><h3>Steps</h3><ol class="steps">
+      <li>Scatter cheese, protein and veggies over half of each tortilla, then a little more cheese on top.</li>
+      <li>Fold, and cook in a dry pan over medium heat 2 to 3 minutes per side.</li>
+      <li>Press down with a spatula so the cheese melts and holds it together.</li>
+      <li>Cut into wedges and dip.</li></ol>
+      <div class="tip"><b>Trick:</b> cheese on both sides of the filling is the glue that keeps it from falling apart.</div></div>
+  </div>
+  <div class="foot"><span>ColdToCooked · 5 Dinner Fridge Plan</span><span>5</span></div>
+</section>
+
+<section class="page">
+  <div class="hero" style="background-image:url(../reels/assets/photos/pasta.jpg)"><div class="num">DINNER 4</div></div>
+  <h2>Pantry pasta</h2>
+  <div class="meta"><span>15 min</span><span>1 pot + 1 pan</span><span>serves 2</span></div>
+  <div class="cols">
+    <div><h3>You need</h3><ul class="ing">
+      <li>1/2 lb any pasta</li><li>3 cloves garlic <i>or 1 tsp garlic powder</i></li><li>3 tbsp olive oil</li>
+      <li>Parmesan or any hard cheese</li><li>Any veggies or canned tomatoes <i>optional</i></li><li>Red pepper flakes <i>optional</i></li></ul></div>
+    <div><h3>Steps</h3><ol class="steps">
+      <li>Cook pasta in salted water. Save a cup of the pasta water before draining.</li>
+      <li>Gently cook sliced garlic in the olive oil until just golden. Add veggies or tomatoes if using.</li>
+      <li>Toss in the pasta with a splash of pasta water and a big handful of cheese.</li>
+      <li>Keep tossing until glossy. Add more water if it looks dry.</li></ol>
+      <div class="tip"><b>Why pasta water?</b> The starch in it turns oil and cheese into a silky sauce.</div></div>
+  </div>
+  <div class="foot"><span>ColdToCooked · 5 Dinner Fridge Plan</span><span>6</span></div>
+</section>
+
+<section class="page">
+  <div class="hero" style="background-image:url(../reels/assets/photos/grilled-cheese.jpg)"><div class="num">DINNER 5</div></div>
+  <h2>Loaded grilled cheese</h2>
+  <div class="meta"><span>10 min</span><span>1 pan</span><span>serves 2</span></div>
+  <div class="cols">
+    <div><h3>You need</h3><ul class="ing">
+      <li>4 slices of bread <i>a little stale is fine</i></li><li>Any cheese, 2 kinds is best</li><li>Mayo or butter <i>for the outside</i></li>
+      <li>Extras: tomato, spinach, leftover chicken, ham</li></ul></div>
+    <div><h3>Steps</h3><ol class="steps">
+      <li>Spread mayo on the outside of each slice.</li>
+      <li>Layer cheese, any extras, then more cheese.</li>
+      <li>Cook in a pan over medium-low heat 3 to 4 minutes per side, with a lid on so the cheese melts.</li>
+      <li>Rest 1 minute, then cut.</li></ol>
+      <div class="tip"><b>Mayo on the outside</b> browns more evenly than butter and gets extra crispy.</div></div>
+  </div>
+  <div class="foot"><span>ColdToCooked · 5 Dinner Fridge Plan</span><span>7</span></div>
+</section>
+
+<!-- 8. CTA -->
+<section class="page cta">
+  <img src="../reels/assets/app-icon.jpg">
+  <h2>Different fridge? <span>Snap it.</span></h2>
+  <p>ColdToCooked turns one photo of your fridge into 3 to 5 recipes made from exactly what you have, with cook time, calories and protein for each.</p>
+  <a class="btn" href="https://apps.apple.com/us/app/coldtocooked/id6762522702">Get ColdToCooked free on the App Store</a>
+  <div class="small">apps.apple.com/us/app/coldtocooked/id6762522702</div>
+  <div class="foot"><span>ColdToCooked · 5 Dinner Fridge Plan</span><span>8</span></div>
+</section>
+</body>
+</html>
