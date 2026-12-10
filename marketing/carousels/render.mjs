@@ -12,7 +12,7 @@ fs.mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 for (const [tag, tall] of [['ig', false], ['tt', true]]) {
   const page = await browser.newPage({ viewport: { width: 1080, height: tall ? 1920 : 1350 } });
-  await page.goto('file://' + path.join(here, 'carousel.html'));
+  await page.goto('file://' + path.join(here, cfg.template || 'carousel.html'));
   await page.evaluate(([c, t]) => window.build(c, t), [cfg, tall]);
   const slides = await page.$$('section.slide');
   for (let i = 0; i < slides.length; i++)

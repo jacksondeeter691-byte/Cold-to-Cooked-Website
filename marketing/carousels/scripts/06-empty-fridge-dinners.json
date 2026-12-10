@@ -1,0 +1,13 @@
+{
+  "template": "slides.html",
+  "slides": [
+    {"kind": "cover", "photo": "bg/k28.jpg", "head": "5 Dinners I Make When My Fridge Is Almost Empty"},
+    {"kind": "tip", "photo": "bg/k05.jpg", "head": "1. Clean-out fried rice", "body": "Old rice, 2 eggs, whatever veggies are left, soy sauce. 15 minutes, one pan."},
+    {"kind": "tip", "photo": "bg/k12.jpg", "head": "2. Anything frittata", "body": "6 eggs, a splash of milk, any veggies and cheese. Bake 10 to 12 minutes at 400°F."},
+    {"kind": "tip", "photo": "bg/k17.jpg", "head": "3. Whatever-you-have quesadillas", "body": "Tortillas, cheese and any leftover protein. Cheese on both sides holds it together."},
+    {"kind": "tip", "photo": "bg/k27.jpg", "head": "4. Pantry pasta", "body": "Pasta, garlic, olive oil, parmesan. A splash of pasta water makes it silky."},
+    {"kind": "tip", "photo": "bg/k14.jpg", "head": "5. Loaded grilled cheese", "body": "Any bread, any cheese, any extras. Mayo on the outside. 10 minutes."},
+    {"kind": "app", "screen": "scan.jpg", "shift": 0, "line": "Snap your fridge.<br>Get dinner in seconds."}
+  ],
+  "caption": "What I make when the fridge is almost empty 🍳 Comment PLAN and I'll send you all 5 recipes free\n\n#easydinner #fridgecleanout #easyrecipes #cooking #fyp"
+}

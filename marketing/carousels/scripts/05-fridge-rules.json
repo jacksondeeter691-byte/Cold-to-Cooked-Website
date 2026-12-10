@@ -1,0 +1,15 @@
+{
+  "template": "slides.html",
+  "slides": [
+    {"kind": "cover", "photo": "bg/k24.jpg", "head": "7 Fridge Rules Nobody Taught You"},
+    {"kind": "tip", "photo": "bg/k09.jpg", "head": "1. Eggs last 3 to 5 weeks", "body": "Way longer than most people think. Keep them in the carton, not the door."},
+    {"kind": "tip", "photo": "bg/k18.jpg", "head": "2. Moldy hard cheese isn't ruined", "body": "Cut off an inch around the spot. The rest is fine. Soft cheese is a different story, toss it."},
+    {"kind": "tip", "photo": "bg/k07.jpg", "head": "3. The liquid on yogurt is fine", "body": "It's just whey. Stir it back in. Opened yogurt lasts 1 to 2 weeks."},
+    {"kind": "tip", "photo": "bg/k21.jpg", "head": "4. Leftovers only get 3 to 4 days", "body": "This is the one that actually matters. Eat it or freeze it before day 4."},
+    {"kind": "tip", "photo": "bg/k13.jpg", "head": "5. The fridge makes bread go stale faster", "body": "Keep it on the counter. Freeze whatever you won't eat this week."},
+    {"kind": "tip", "photo": "bg/k19.jpg", "head": "6. Tomatoes lose their flavor in the fridge", "body": "Leave them on the counter until they're ripe. Then use them fast."},
+    {"kind": "tip", "photo": "bg/k16.jpg", "head": "7. \"Best by\" doesn't mean \"bad after\"", "body": "For most foods it's about peak quality, not safety. Look and smell before you throw it out."},
+    {"kind": "app", "screen": "expiry.jpg", "shift": 0, "line": "Stop throwing food away.<br>Cook what you already have."}
+  ],
+  "caption": "Fridge rules nobody taught me 🥚 Comment PLAN for 5 free dinners that use up what's in there\n\n#foodwaste #kitchentips #fridgeorganization #cooking #fyp"
+}

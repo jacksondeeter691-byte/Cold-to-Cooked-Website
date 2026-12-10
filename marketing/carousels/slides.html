@@ -1,0 +1,64 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+<title>ColdToCooked Slides</title>
+<!--
+  TikTok-native photo slideshow style (modeled on @scratch.ai): full-bleed moody photo, small plain white
+  TikTok Sans text in the middle, "N. Tip" + 2-3 short lines, and one app slide at the end.
+  window.build(cfg, tall). Slide kinds: cover {photo, head}, tip {photo, head, body}, app {screen, line}.
+-->
+<link href="https://fonts.googleapis.com/css2?family=TikTok+Sans:wght@500;600&family=Fraunces:ital,opsz,wght,SOFT,WONK@1,9..144,900,0..100,0..1&display=swap" rel="stylesheet">
+<style>
+  :root { --W: 1080px; --H: 1920px; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { background: #000; color: #fff; font-family: 'TikTok Sans', 'Inter', sans-serif; -webkit-font-smoothing: antialiased; }
+  .slide { position: relative; width: var(--W); height: var(--H); overflow: hidden; background: #000; }
+  .bg { position: absolute; inset: 0; background-size: cover; background-position: center; filter: brightness(.82) saturate(.95); }
+  .txt { position: absolute; left: 130px; right: 130px; top: 42%; transform: translateY(-50%); text-align: center;
+    text-shadow: 0 0 3px rgba(0,0,0,.9), 0 2px 10px rgba(0,0,0,.55); }
+  .tall .txt { top: 40%; }
+  .head { font: 600 50px/1.22 'TikTok Sans'; }
+  .cover .head { font-size: 62px; }
+  .body { font: 500 46px/1.28 'TikTok Sans'; margin-top: 52px; }
+  /* app slide */
+  .app { background: radial-gradient(120% 70% at 50% 100%, #0F3D22 0%, #07160D 55%, #030806 100%); }
+  .phone { position: absolute; left: 50%; width: 820px; margin-left: -410px; top: -560px; height: 1640px; border-radius: 110px;
+    border: 16px solid #1E1E1E; outline: 3px solid #3A3A3A; overflow: hidden; background: #000; box-shadow: 0 40px 120px rgba(0,0,0,.6); }
+  .phone img { width: 100%; display: block; }
+  .tall .phone { top: -420px; }
+  .line { position: absolute; left: 40px; right: 40px; text-align: center; font: italic 900 56px/1.18 'Fraunces'; color: #F6F1E6; font-variation-settings: 'opsz' 9, 'SOFT' 100, 'WONK' 0; }
+  .row { position: absolute; left: 0; right: 0; display: flex; justify-content: center; align-items: center; gap: 40px; }
+  .row img { width: 190px; height: 190px; border-radius: 44px; }
+  .badge { display: flex; align-items: center; gap: 18px; border: 3px solid #A6A6A6; border-radius: 30px; background: #000; padding: 22px 42px 22px 34px; }
+  .badge .a { display: flex; margin-top: -8px; }
+  .badge .t1 { font: 500 34px/1 'Inter'; }
+  .badge .t2 { font: 600 68px/1 'Inter'; letter-spacing: -.02em; }
+</style>
+</head>
+<body>
+<div id="out"></div>
+<script>
+const url = p => p.startsWith('bg/') ? p : `../reels/assets/${p}`;
+window.build = function (cfg, tall) {
+  if (!tall) document.documentElement.style.setProperty('--H', '1350px');
+  const H = tall ? 1920 : 1350;
+  document.getElementById('out').innerHTML = cfg.slides.map(s => {
+    if (s.kind === 'app') {
+      const phoneBottom = tall ? 1220 : 820;
+      return `<section class="slide app ${tall ? 'tall' : ''}"><div class="phone" style="top:${phoneBottom - (tall ? 1640 : 1640)}px">
+        <img src="../reels/assets/screens/${s.screen}" style="margin-top:${-(s.shift || 0)}px"></div>
+        <div class="line" style="top:${phoneBottom + (tall ? 90 : 55)}px">${s.line}</div>
+        <div class="row" style="top:${phoneBottom + (tall ? 330 : 255)}px;transform:scale(${tall ? 1 : .8})"><img src="../reels/assets/app-icon.jpg">
+          <div class="badge"><div class="a"><svg width="80" height="96" viewBox="0 0 384 470" fill="#fff"><path d="M318.7 268.7c-.2-36.7 16.4-64.4 50-84.8-18.8-26.9-47.2-41.7-84.7-44.6-35.5-2.8-74.3 20.7-88.5 20.7-15 0-49.4-19.7-76.4-19.7C63.3 141.2 4 184.8 4 273.5q0 39.3 14.4 81.2c12.8 36.7 59 126.7 107.2 125.2 25.2-.6 43-17.9 75.8-17.9 31.8 0 48.3 17.9 76.4 17.9 48.6-.7 90.4-82.5 102.6-119.3-65.2-30.7-61.7-90-61.7-91.9zm-56.6-164.2c27.3-32.4 24.8-61.9 24-72.5-24.1 1.4-52 16.4-67.9 34.9-17.5 19.8-27.8 44.3-25.6 71.9 26.1 2 49.9-11.4 69.5-34.3z"/></svg></div><div><div class="t1">Download on the</div><div class="t2">App Store</div></div></div></div></section>`;
+    }
+    return `<section class="slide ${s.kind} ${tall ? 'tall' : ''}"><div class="bg" style="background-image:url(${url(s.photo)})"></div>
+      <div class="txt"><div class="head">${s.head}</div>${s.body ? `<div class="body">${s.body}</div>` : ''}</div></section>`;
+  }).join('');
+  const srcs = cfg.slides.map(s => s.photo ? url(s.photo) : `../reels/assets/screens/${s.screen}`);
+  return Promise.all(srcs.map(u => new Promise(r => { const im = new Image(); im.onload = im.onerror = r; im.src = u; })))
+    .then(() => document.fonts.ready).then(() => new Promise(r => setTimeout(r, 300)));
+};
+</script>
+</body>
+</html>

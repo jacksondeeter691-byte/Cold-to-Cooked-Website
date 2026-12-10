@@ -1,0 +1,15 @@
+{
+  "template": "slides.html",
+  "slides": [
+    {"kind": "cover", "photo": "bg/k25.jpg", "head": "7 Kitchen Cheats I Wish I Knew Sooner"},
+    {"kind": "tip", "photo": "bg/k06.jpg", "head": "1. Only make fried rice with old rice", "body": "Fresh rice turns to mush. Day-old rice from the fridge fries up crispy like takeout."},
+    {"kind": "tip", "photo": "bg/k11.jpg", "head": "2. Salt your pasta water way more", "body": "Most people barely salt it. That's why their pasta tastes like nothing."},
+    {"kind": "tip", "photo": "bg/k02.jpg", "head": "3. Never dump all the pasta water", "body": "Save a cup. The starch turns butter and cheese into a real sauce. Restaurants do this every time."},
+    {"kind": "tip", "photo": "bg/k29.jpg", "head": "4. Let the pan get hot first", "body": "Food sticks because the pan is cold. Wait until the oil shimmers, then add it."},
+    {"kind": "tip", "photo": "bg/k04.jpg", "head": "5. Stop crowding the pan", "body": "Too much at once and it steams instead of browning. Two batches beats one soggy one."},
+    {"kind": "tip", "photo": "bg/k26.jpg", "head": "6. Mayo on the outside of grilled cheese", "body": "Sounds weird. It browns more evenly than butter and doesn't burn."},
+    {"kind": "tip", "photo": "bg/k22.jpg", "head": "7. Let meat rest before you cut it", "body": "Cut it right away and the juice ends up on the board instead of in the meat. Five minutes fixes it."},
+    {"kind": "app", "screen": "saved.jpg", "shift": 0, "line": "Chefs see dinner in any fridge.<br>With ColdToCooked, so do you."}
+  ],
+  "caption": "7 kitchen cheats nobody told me about 🍳 Comment PLAN for 5 free fridge dinners\n\n#cookingtips #kitchenhacks #easyrecipes #cooking #fyp"
+}
