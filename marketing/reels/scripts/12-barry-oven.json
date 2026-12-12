@@ -1,0 +1,37 @@
+{
+  "title": "Barry: brown bananas in the oven",
+  "template": "reel-character.html",
+  "tts": "gemini",
+  "voice": "Achird",
+  "speakers": {
+    "narrator": { "voice": "Achird" },
+    "barry": { "voice": "Fenrir", "style": "Say this like a panicky, dramatic cartoon banana: fast, funny, over the top" }
+  },
+  "series": "DAY 6/30",
+  "hook": "Brown bananas = trash? 🍌🔥",
+  "pin": "Follow for daily food myths 🍌",
+  "endFollow": "Follow for Day 7 🍌",
+  "endSub": "💬 Comment PLAN for 5 free dinners",
+  "musicVolume": 0.16,
+  "coverAt": 2.4,
+  "caption": "Day 6/30: Barry meets the oven 🍌🔥 The browner the peel, the sweeter the banana, which is why banana bread needs the ugly ones. Not ripe yet? Bake them in the peel at 300°F for about 15 minutes until the skins go black. Comment PLAN and I'll send you 5 free dinners from what's already in your fridge 📩 #bananabread #bananas #bakinghacks #foodwaste #foodhacks",
+  "scenes": [
+    { "speaker": "narrator", "bg": "kitchen", "mood": "normal",
+      "stamp": { "type": "myth", "text": "Brown bananas are trash" },
+      "say": "Brown bananas aren't trash. They're the best ones for baking." },
+    { "speaker": "barry", "bg": "oven", "mood": "panic",
+      "say": "The OVEN?! First the fridge, then the freezer, now THIS?!" },
+    { "speaker": "narrator", "bg": "oven", "mood": "hot",
+      "stamp": { "type": "truth", "text": "Browner = sweeter" },
+      "say": "The browner the peel, the sweeter the banana. That's why banana bread needs ugly ones." },
+    { "speaker": "barry", "bg": "oven", "mood": "shock",
+      "say": "Wait. I'm not old. I'm SWEETER?" },
+    { "speaker": "narrator", "bg": "oven", "mood": "hot",
+      "stamp": { "type": "truth", "text": "300°F for 15 min = ripe" },
+      "say": "Not ripe yet? Bake them in the peel at three hundred degrees for fifteen minutes." },
+    { "speaker": "barry", "bg": "kitchen", "mood": "cool",
+      "say": "So I'm not going bad. I'm going banana bread." },
+    { "speaker": "narrator", "bg": "kitchen", "mood": "happy", "kind": "end", "tail": 1.2,
+      "say": "Follow for day seven. Comment plan for five free dinners." }
+  ]
+}
