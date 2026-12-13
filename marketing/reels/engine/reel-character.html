@@ -8,7 +8,7 @@
   in a short story loop (stakes -> question -> head fake -> rehook) from the reference reels.
   Barry lip-syncs to his own voice (scene.speaker === "barry"), reacts while the narrator talks,
   and changes mood per scene: normal | panic | shock | happy | cool | cold | hot. cfg.endSub sets the end card's second line.
-  Scene fields: speaker, say, bg ("kitchen" | "fridge" | "freezer" | "oven"), mood, stamp {type: "myth"|"truth", text}, kind ("end").
+  Scene fields: speaker, say, bg ("kitchen" | "fridge" | "freezer" | "oven" | "bag"), mood, stamp {type: "myth"|"truth", text}, kind ("end").
   Same interface as reel.html: window.loadReel(cfg) -> total seconds, window.seek(t).
 -->
 <style>
@@ -41,6 +41,10 @@
   #oven .rack { position: absolute; left: 0; right: 0; height: 14px; background: repeating-linear-gradient(90deg, #3A1A08 0 18px, transparent 18px 60px);
     border-top: 8px solid #3A1A08; opacity: .75; }
   #oven .coil { position: absolute; left: 60px; right: 60px; height: 22px; border-radius: 11px; background: #FF3B1F; box-shadow: 0 0 40px 12px rgba(255,80,30,.8); }
+  #bag { background: linear-gradient(180deg, #C9A06A 0%, #B98A52 55%, #8E6434 100%); }
+  #bag .fold { position: absolute; left: 0; right: 0; height: 90px; background: linear-gradient(180deg, rgba(255,240,210,.35), rgba(80,50,20,.25)); }
+  #bag .crease { position: absolute; top: 0; bottom: 0; width: 6px; background: rgba(90,60,25,.25); }
+  #bag .dark { position: absolute; inset: 0; background: radial-gradient(80% 60% at 50% 55%, transparent 40%, rgba(40,20,5,.55) 100%); }
   .ember { position: absolute; width: 12px; height: 12px; border-radius: 50%; background: #FFD27A; box-shadow: 0 0 12px 4px rgba(255,160,40,.8); }
 
   /* top */
@@ -86,6 +90,7 @@
   <div class="set" id="freezer"><div class="frost"></div><div class="shelf" style="top:1420px"></div>
     <div class="ice" style="left:70px;top:1260px"></div><div class="ice" style="left:860px;top:1250px;transform:rotate(8deg)"></div></div>
   <div class="set" id="oven"><div class="glow"></div><div class="coil" style="top:330px"></div><div class="rack" style="top:1430px"></div><div class="coil" style="top:1820px"></div></div>
+  <div class="set" id="bag"><div class="fold" style="top:120px"></div><div class="crease" style="left:300px"></div><div class="crease" style="left:780px"></div><div class="dark"></div></div>
   <div id="flakes"></div><div id="embers"></div>
 
   <div id="series"></div>
@@ -191,7 +196,7 @@ window.seek = function (t) {
   const bg = s.bg || 'kitchen', prev = SCENES[SCENES.indexOf(s) - 1];
   const f = prev && (prev.bg || 'kitchen') !== bg ? P(lt, 0, .4) : 1;
   const pbg = prev ? (prev.bg || 'kitchen') : bg;
-  ['kitchen', 'fridge', 'freezer', 'oven'].forEach(id => { $(id).style.opacity = id === bg ? f : id === pbg ? 1 - f : 0; });
+  ['kitchen', 'fridge', 'freezer', 'oven', 'bag'].forEach(id => { $(id).style.opacity = id === bg ? f : id === pbg ? 1 - f : 0; });
   [...document.querySelectorAll('.flake')].forEach(el => {
     const y = (+el.dataset.o + t * +el.dataset.s) % 1920;
     el.style.transform = `translate(${+el.dataset.x + Math.sin(t + +el.dataset.o) * 20}px, ${y}px)`;

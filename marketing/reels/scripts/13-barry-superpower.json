@@ -1,0 +1,37 @@
+{
+  "title": "Barry: bananas ripen other fruit",
+  "template": "reel-character.html",
+  "tts": "gemini",
+  "voice": "Achird",
+  "speakers": {
+    "narrator": { "voice": "Achird" },
+    "barry": { "voice": "Fenrir", "style": "Say this like a panicky, dramatic cartoon banana: fast, funny, over the top" }
+  },
+  "series": "DAY 7/30",
+  "hook": "Stop keeping fruit together 🍌🥑",
+  "pin": "Follow for daily food myths 🍌",
+  "endFollow": "Follow for Day 8 🍌",
+  "endSub": "💬 Comment PLAN for 5 free dinners",
+  "musicVolume": 0.16,
+  "coverAt": 2.4,
+  "caption": "Day 7/30: Barry has a superpower 🍌🥑 Bananas give off ethylene gas, which makes the fruit around them ripen faster. Keep them away from fruit you want to last, and put a hard avocado in a paper bag with a banana to ripen it in a day or two. Comment PLAN and I'll send you 5 free dinners from what's already in your fridge 📩 #avocado #bananas #kitchenhacks #foodwaste #foodhacks",
+  "scenes": [
+    { "speaker": "narrator", "bg": "kitchen", "mood": "normal",
+      "stamp": { "type": "myth", "text": "Keep all your fruit together" },
+      "say": "Most people keep every fruit in one bowl. Bad idea." },
+    { "speaker": "barry", "bg": "kitchen", "mood": "panic",
+      "say": "What did I do?! I've just been SITTING here!" },
+    { "speaker": "narrator", "bg": "kitchen", "mood": "shock",
+      "stamp": { "type": "truth", "text": "Bananas ripen other fruit" },
+      "say": "Bananas give off a gas called ethylene. It makes the fruit around them ripen faster." },
+    { "speaker": "barry", "bg": "kitchen", "mood": "shock",
+      "say": "Wait. I have a SUPERPOWER?" },
+    { "speaker": "narrator", "bg": "bag", "mood": "happy",
+      "stamp": { "type": "truth", "text": "Banana + avocado in a bag" },
+      "say": "Use it. Put a hard avocado in a paper bag with a banana. It's ripe in a day or two." },
+    { "speaker": "barry", "bg": "bag", "mood": "cool",
+      "say": "Locked in a bag with an avocado. Best day of my life." },
+    { "speaker": "narrator", "bg": "kitchen", "mood": "happy", "kind": "end", "tail": 1.2,
+      "say": "Follow for day eight. Comment plan for five free dinners." }
+  ]
+}
